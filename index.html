@@ -57,9 +57,50 @@ main{max-width:1100px;width:100%;margin:0 auto;padding:12px 14px 60px;will-chang
 /* License & KHQR Paywall Styles */
 .license-bar{
   display:flex;flex-direction:column;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
-  background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #93c5fd;
-  border-radius:14px;padding:10px 14px;margin:0 auto 14px;max-width:520px;font-size:13px;color:#1e3a8a;
-  box-shadow:0 2px 8px rgba(37,99,235,0.08);text-align:center;
+  background:rgba(239, 246, 255, 0.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1.5px solid #93c5fd;
+  border-radius:14px;padding:10px 14px;margin:0 auto 10px;max-width:520px;font-size:13px;color:#1e3a8a;
+  box-shadow:0 4px 12px rgba(15,23,42,0.14);text-align:center;position:relative;z-index:3;
+}
+.sk-hero-cover-wrap{
+  position:relative;
+  margin:-16px -14px 46px -14px;
+  padding:14px 14px 44px 14px;
+  background-size:cover;
+  background-position:center 50%;
+  transition:background 0.25s ease;
+  overflow:visible;
+}
+.sk-hero-cover-fade{
+  position:absolute;inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.sk-cover-cam-btn{
+  position:absolute;right:12px;bottom:10px;z-index:4;
+  background:rgba(15, 23, 42, 0.72);color:#fff;
+  border:1.5px solid rgba(255,255,255,0.82);border-radius:999px;
+  padding:4px 10px;font:inherit;font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  box-shadow:0 3px 10px rgba(0,0,0,0.28);
+}
+.sk-cover-cam-btn:active{transform:scale(0.95)}
+.sk-profile-avatar-wrap{
+  position:absolute;left:50%;bottom:-42px;transform:translateX(-50%);
+  z-index:5;display:flex;align-items:center;justify-content:center;
+}
+.sk-profile-avatar-wrap .lg{
+  margin:0 !important;
+  border:3.5px solid #ffffff !important;
+  box-shadow:0 6px 18px rgba(15, 23, 42, 0.22);
+  background:#f8fafc;
+}
+.sk-avatar-cam-badge{
+  position:absolute;right:0;bottom:0;
+  width:25px;height:25px;border-radius:50%;
+  background:#0f172a;color:#fff;border:2px solid #fff;
+  font-size:11px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;
 }
 .license-bar.vip{background:linear-gradient(135deg,#fef3c7,#fde68a);border-color:#f59e0b;color:#78350f}
 .license-bar.paid{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7;color:#065f46}
@@ -476,7 +517,7 @@ td select.ilp-ui-sel.black{color:#0f172a}
   white-space: nowrap;
 }
 .exam-paper-table th.col-no, .exam-paper-table td.col-no { width: 22px; min-width: 22px; max-width: 22px; }
-.exam-paper-table th.col-name, .exam-paper-table td.col-name { width: 112px; min-width: 112px; max-width: 120px; text-align: start; padding-left: 4px; overflow: hidden; text-overflow: ellipsis; }
+.exam-paper-table th.col-name, .exam-paper-table td.col-name { width: 88px; min-width: 86px; max-width: 94px; text-align: start; padding-left: 3px; overflow: hidden; text-overflow: ellipsis; }
 .exam-paper-table th.col-sex, .exam-paper-table td.col-sex { width: 22px; min-width: 22px; max-width: 22px; }
 .exam-paper-table th.col-dob, .exam-paper-table td.col-dob { width: 68px; min-width: 68px; max-width: 72px; font-size: 9px; }
 .exam-paper-table th { background: #f8fafc; font-weight: bold; }
@@ -1467,6 +1508,97 @@ td select.ilp-ui-sel.black{color:#0f172a}
   .doc-book-table{page-break-inside:avoid !important;break-inside:avoid !important}
 }
 
+
+/* Modern Dark Navy SaaS Slide Drawer (JSLPS / Nexora Style) */
+.sk-drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+  z-index: 9990; display: none; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.sk-drawer-backdrop.open { display: block; animation: appFade 0.2s ease; }
+.sk-drawer-panel {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 316px; max-width: 88vw;
+  background: linear-gradient(180deg, #0b192c 0%, #0f294a 55%, #091526 100%);
+  color: #f8fafc; z-index: 9991;
+  box-shadow: 8px 0 32px rgba(2, 6, 23, 0.55);
+  border-right: 1px solid rgba(56, 189, 248, 0.2);
+  transform: translateX(-105%); transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.sk-drawer-panel.open { transform: translateX(0); }
+.sk-drawer-head {
+  padding: 15px 14px 13px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+.sk-drawer-list {
+  flex: 1; overflow-y: auto; padding: 10px 11px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.sk-drawer-sec-lbl {
+  font-family: var(--title-font);
+  font-size: 12.5px; font-weight: normal; letter-spacing: 0.2px;
+  color: #7dd3fc;
+  padding: 8px 10px 3px; opacity: 0.96;
+}
+.sk-drawer-item {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; border-radius: var(--btn-radius, 16px); cursor: pointer;
+  background: var(--card-bg, linear-gradient(135deg, #082f49 0%, #0369a1 100%));
+  border: var(--card-line-w, 1.5px) solid var(--card-line-c, rgba(56, 189, 248, 0.55));
+  border-bottom: calc(var(--card-line-w, 1.5px) + var(--card-3d, 3px)) solid var(--card-3d-c, #062134);
+  box-shadow: var(--card-shadow, 0 5px 12px rgba(2, 6, 23, 0.35));
+  font-size: 14.5px; font-weight: 700; color: var(--card-tx, #ffffff);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.sk-drawer-item:hover {
+  filter: brightness(1.08);
+  border-color: rgba(125, 211, 252, 0.8);
+}
+.sk-drawer-item.active-glow {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+  border-color: var(--card-line-c, rgba(186, 230, 253, 0.85));
+  border-bottom: calc(var(--card-line-w, 1.5px) + var(--card-3d, 3px)) solid #1e3a8a;
+  color: #ffffff; font-weight: 800;
+  box-shadow: var(--card-shadow, 0 6px 16px rgba(14, 165, 233, 0.45));
+}
+.sk-drawer-item:active {
+  transform: translateY(var(--card-3d, 3px));
+  border-bottom-width: var(--card-line-w, 1.5px);
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.35);
+}
+.sk-item-left {
+  display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1;
+}
+.sk-item-ico {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.sk-item-txt {
+  white-space: nowrap; letter-spacing: -0.25px;
+}
+.sk-badge-upd {
+  font-size: 10px; background: rgba(245, 158, 11, 0.18); color: #fcd34d;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 700; flex-shrink: 0;
+}
+.sk-badge-ok {
+  font-size: 10px; background: rgba(34, 197, 94, 0.22); color: #86efac;
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap; font-weight: 700; flex-shrink: 0;
+}
+.sk-drawer-promo {
+  margin: 8px 10px; padding: 12px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(37, 99, 235, 0.28));
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  text-align: left;
+}
+.sk-drawer-foot {
+  padding: 10px 12px 12px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+}
 </style></head><body>
 
 <div id="updBanner" class="update-banner">
@@ -1479,6 +1611,7 @@ td select.ilp-ui-sel.black{color:#0f172a}
 </div>
 
 <main id="app"></main>
+<div id="skDrawerRoot"></div>
 <div id="sv" class="sv"></div>
 <input type="file" id="fimp" accept=".json,application/json" style="display:none" onchange="importFile(this.files[0]);this.value=''">
 <input type="file" id="fBorderUpload" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="uploadCustomBorder(this.files[0]);this.value=''">
@@ -2322,8 +2455,8 @@ const SUBJ_SECONDARY = [
   {n:'គីមីវិទ្យា', s:[['គីមី', 50]]},
   {n:'ជីវវិទ្យា', s:[['ជីវ', 50]]},
   {n:'ប្រវត្តិវិទ្យា', s:[['ប្រវត្តិ', 50]]},
-  {n:'ព័ត៌មានវិទ្យា', s:[['ICT', 50]]},
   {n:'សីល-ពលរដ្ឋ', s:[['ពលរដ្ឋ', 50]]},
+  {n:'ព័ត៌មានវិទ្យា', s:[['ICT', 50]]},
   {n:'ផែនដីវិទ្យា', s:[['ផែនដី', 50]]},
   {n:'ភូមិវិទ្យា', s:[['ភូមិ', 50]]},
   {n:'គេហវិទ្យា', s:[['គេហ', 50]]},
@@ -2891,7 +3024,7 @@ function emptyLevelData(lbl, yr){
   return {
     v: 30, n: 1,
     info: {province:'', school:'', teacher:'', teacherPhone:'', cls: defCls, year: yr || currentYear, div: defDiv, stream:'science', logo: null, moeysLogo: null},
-    st: [], sc: {}, ab: {}, rm: {}, ilp: {},
+    st: [], sc: {}, ab: {}, rm: {}, ilp: {}, bmi: {}, org: {}, parentAgree: {},
     teacherPlan: {
       meta: {
         rank: 'ខ.៣.៤',
@@ -2932,7 +3065,7 @@ function normalizeLevel(d, lbl, yr){
   return {
     ...e, ...d,
     info: {...e.info, ...(d.info || {})},
-    st, sc: d.sc || {}, ab: d.ab || {}, rm: d.rm || {}, ilp: d.ilp || {},
+    st, sc: d.sc || {}, ab: d.ab || {}, rm: d.rm || {}, ilp: d.ilp || {}, bmi: d.bmi || {}, org: d.org || {}, parentAgree: d.parentAgree || {},
     teacherPlan: {
       meta: { ...e.teacherPlan.meta, ...((d.teacherPlan && d.teacherPlan.meta) || {}) },
       classAssignments: Array.isArray(d.teacherPlan && d.teacherPlan.classAssignments) ? d.teacherPlan.classAssignments : [],
@@ -4464,19 +4597,347 @@ async function executeStandardPrint(elementId, reportName, isLandscape = false) 
   }
 }
 
+function renderTacteingLine(widthPx = 76, color = '#0f172a'){
+  return `<div style="display:flex;justify-content:center;align-items:center;margin:-1px auto 2px;line-height:0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="96 42 110 21" style="width:${widthPx}px;height:auto;fill:${color};display:block">
+      <path d="M114.5,54.07c.78,0,1.48.1,2.08.3.6.2,1.16.55,1.66,1.04v.2c-.75-.1-1.51-.21-2.26-.33-.29,0-.58.04-.87.13-.97.26-2,.75-3.09,1.48-.94.7-1.89,1.39-2.83,2.07-1.15.81-2.15,1.38-3.02,1.7-.71.23-1.45.35-2.22.35-1.16,0-2.27-.26-3.32-.79-1.05-.53-1.99-1.27-2.82-2.21.07-.23.27-.35.59-.35.13,0,.27,0,.41.02.14.01.3.03.46.04h.2c.06-.03.09-.04.11-.04.22,0,.58-.08,1.09-.25.51-.17.88-.25,1.13-.25.22,0,.4.03.55.1.15.07.32.21.5.44.18.23.44.4.76.51.33.11.69.17,1.08.17.2,0,.42-.01.64-.03.22-.02.49-.06.79-.12.78-.25,1.7-.74,2.74-1.48,1.49-1.06,2.37-1.66,2.63-1.81,1.06-.59,2.06-.89,3-.89ZM115.84,54.7c-.13-.03-.27-.04-.42-.04h-.34c-1.12,0-2.29.38-3.52,1.13-3.29,2.03-5.07,3.07-5.33,3.13-.26.06-.54.11-.85.15-.3.04-.55.07-.74.07-.59,0-1.11-.09-1.56-.28-.44-.19-.82-.51-1.14-.96-.48.07-.96.14-1.44.22-.51.1-.94.27-1.31.5.22.17.5.36.85.57.23.13.75.38,1.57.74.41.15.79.25,1.16.3.37.06.74.09,1.12.09,1.29,0,2.65-.44,4.09-1.33,1.23-.86,2.47-1.72,3.72-2.59,1.51-1,2.89-1.57,4.13-1.7ZM112.8,51.93c1.39,0,2.66.32,3.8.96,1.14.64,2.02,1.54,2.64,2.72.03.04-.01.11-.13.2-.62-.71-1.37-1.27-2.24-1.66-.87-.4-1.78-.6-2.72-.6-.74,0-1.44.12-2.09.37-.7.22-1.52.62-2.46,1.22-1.29.81-2.08,1.29-2.37,1.44-.93.46-1.78.7-2.55.7-.32,0-.61-.02-.87-.07-.26-.04-.56-.13-.89-.26-.33-.22-.61-.48-.83-.79-.22-.31-.33-.65-.33-1.01,0-.07.01-.18.04-.33.13-.36.3-.67.5-.94.26-.33.56-.52.89-.57.13.04.42.24.87.59.36.28.7.41,1,.41.8,0,1.64-.2,2.52-.59.88-.39,1.74-.78,2.57-1.15,1-.42,1.88-.63,2.63-.63ZM115.84,53.04c-.38-.17-.78-.3-1.21-.39-.43-.09-.82-.13-1.19-.13-1.03,0-2.23.3-3.61.89-1.16.52-2.31,1.04-3.46,1.54-.42.13-.84.2-1.26.2-.45,0-.86-.07-1.23-.21-.37-.14-.71-.35-1.01-.64-.22.15-.33.38-.33.7,0,.09,0,.17.02.26.01.09.03.17.04.24.12.22.26.4.45.55.18.15.38.26.6.32.13.01.26.03.39.03s.26.01.39.01c1.01,0,2.13-.31,3.35-.94,1.03-.57,2.06-1.14,3.09-1.72,1.25-.64,2.36-.96,3.33-.96.3,0,.57.01.8.04.23.03.51.09.83.2ZM116.93,56.05c.39.04.72.2,1,.48.22.23.41.55.57.96,0,.35-.02.63-.05.85-.04.22-.13.41-.29.57-.33.29-.67.52-1.01.69-.34.17-.7.25-1.08.25-.09,0-.22-.01-.39-.04-.75-.12-1.33-.49-1.72-1.13-.07-.17-.11-.36-.11-.54,0-.2.04-.39.11-.57.16-.25.41-.37.74-.37h.17c.23.25.54.37.91.37.14,0,.28-.02.41-.07.16-.01.3-.11.41-.28.12-.22.2-.37.24-.46-.04-.25-.07-.41-.07-.5s.05-.15.15-.2ZM117.91,58.16c.04-.13.07-.25.07-.37,0-.19-.04-.37-.13-.55-.09-.18-.2-.34-.35-.49,0,.22-.09.44-.26.66-.17.23-.3.39-.39.49-.19.19-.45.31-.79.37-.34.06-.72.09-1.14.09.26.49.71.74,1.35.74.39,0,.73-.07,1.01-.22.28-.14.5-.38.64-.72Z"/>
+      <path d="M137.66,54.07c.78,0,1.48.1,2.08.3.6.2,1.16.55,1.66,1.04v.2c-.75-.1-1.51-.21-2.26-.33-.29,0-.58.04-.87.13-.97.26-2,.75-3.09,1.48-.94.7-1.89,1.39-2.83,2.07-1.15.81-2.15,1.38-3.02,1.7-.71.23-1.45.35-2.22.35-1.16,0-2.27-.26-3.32-.79-1.05-.53-1.99-1.27-2.82-2.21.07-.23.27-.35.59-.35.13,0,.27,0,.41.02.14.01.3.03.46.04h.2c.06-.03.09-.04.11-.04.22,0,.58-.08,1.09-.25.51-.17.88-.25,1.13-.25.22,0,.4.03.55.1.15.07.32.21.5.44.18.23.44.4.76.51.33.11.69.17,1.08.17.2,0,.42-.01.64-.03.22-.02.49-.06.79-.12.78-.25,1.7-.74,2.74-1.48,1.49-1.06,2.37-1.66,2.63-1.81,1.06-.59,2.06-.89,3-.89ZM139.01,54.7c-.13-.03-.27-.04-.42-.04h-.34c-1.12,0-2.29.38-3.52,1.13-3.29,2.03-5.07,3.07-5.33,3.13-.26.06-.54.11-.85.15-.3.04-.55.07-.74.07-.59,0-1.11-.09-1.56-.28-.44-.19-.82-.51-1.14-.96-.48.07-.96.14-1.44.22-.51.1-.94.27-1.31.5.22.17.5.36.85.57.23.13.75.38,1.57.74.41.15.79.25,1.16.3.37.06.74.09,1.12.09,1.29,0,2.65-.44,4.09-1.33,1.23-.86,2.47-1.72,3.72-2.59,1.51-1,2.89-1.57,4.13-1.7ZM135.97,51.93c1.39,0,2.66.32,3.8.96,1.14.64,2.02,1.54,2.64,2.72.03.04-.01.11-.13.2-.62-.71-1.37-1.27-2.24-1.66-.87-.4-1.78-.6-2.72-.6-.74,0-1.44.12-2.09.37-.7.22-1.52.62-2.46,1.22-1.29.81-2.08,1.29-2.37,1.44-.93.46-1.78.7-2.55.7-.32,0-.61-.02-.87-.07-.26-.04-.56-.13-.89-.26-.33-.22-.61-.48-.83-.79-.22-.31-.33-.65-.33-1.01,0-.07.01-.18.04-.33.13-.36.3-.67.5-.94.26-.33.56-.52.89-.57.13.04.42.24.87.59.36.28.7.41,1,.41.8,0,1.64-.2,2.52-.59.88-.39,1.74-.78,2.57-1.15,1-.42,1.88-.63,2.63-.63ZM139.01,53.04c-.38-.17-.78-.3-1.21-.39-.43-.09-.82-.13-1.19-.13-1.03,0-2.23.3-3.61.89-1.16.52-2.31,1.04-3.46,1.54-.42.13-.84.2-1.26.2-.45,0-.86-.07-1.23-.21-.37-.14-.71-.35-1.01-.64-.22.15-.33.38-.33.7,0,.09,0,.17.02.26.01.09.03.17.04.24.12.22.26.4.45.55.18.15.38.26.6.32.13.01.26.03.39.03s.26.01.39.01c1.01,0,2.13-.31,3.35-.94,1.03-.57,2.06-1.14,3.09-1.72,1.25-.64,2.36-.96,3.33-.96.3,0,.57.01.8.04.23.03.51.09.83.2ZM140.1,56.05c.39.04.72.2,1,.48.22.23.41.55.57.96,0,.35-.02.63-.05.85-.04.22-.13.41-.29.57-.33.29-.67.52-1.01.69-.34.17-.7.25-1.08.25-.09,0-.22-.01-.39-.04-.75-.12-1.33-.49-1.72-1.13-.07-.17-.11-.36-.11-.54,0-.2.04-.39.11-.57.16-.25.41-.37.74-.37h.17c.23.25.54.37.91.37.14,0,.28-.02.41-.07.16-.01.3-.11.41-.28.12-.22.2-.37.24-.46-.04-.25-.07-.41-.07-.5s.05-.15.15-.2ZM141.08,58.16c.04-.13.07-.25.07-.37,0-.19-.04-.37-.13-.55-.09-.18-.2-.34-.35-.49,0,.22-.09.44-.26.66-.17.23-.3.39-.39.49-.19.19-.45.31-.79.37-.34.06-.72.09-1.14.09.26.49.71.74,1.35.74.39,0,.73-.07,1.01-.22.28-.14.5-.38.64-.72Z"/>
+      <path d="M146.76,49.82c.81.09,1.7.29,2.65.61.64.22,1.49.54,2.55.98l-.72.26.39.2-.26.26c.06.07.14.11.24.11h.35c-.8.42-1.67.76-2.61,1.02-.94.26-1.86.39-2.74.39-.29,0-.6-.02-.94-.07-.33-.04-.65-.1-.96-.17-.49-.57-.74-1.19-.74-1.87,0-.09.01-.23.04-.44.23-.51.62-.86,1.15-1.07.39-.14.92-.22,1.59-.22ZM144.78,59.92c-.15.1-.23.16-.25.18-.02.02-.05.04-.1.05.67-.54,1.34-1.07,2.02-1.61,1.61-1.28,2.86-2.32,3.76-3.13,1.36-1.22,2.04-1.99,2.04-2.31,0-.12-.09-.17-.26-.17-.09,0-.21.02-.37.07-1.04.26-1.97.85-2.78,1.76-.3.33-.94,1.23-1.91,2.7-.77,1.15-1.49,1.97-2.15,2.46ZM151.83,50.65c.07.01.13.02.19.02h.1c.23,0,.35-.09.35-.26,0-.41-.65-1.24-1.96-2.5-.94-.91-2.16-1.99-3.65-3.22-.67-.51-1.33-1.01-1.98-1.52.03.04.06.09.1.13.04.04.11.11.21.2.57.52,1.23,1.42,1.98,2.7.86,1.44,1.49,2.38,1.89,2.83.81.91,1.74,1.46,2.78,1.63ZM151.24,51.54c-1.06-.26-1.71-.42-1.96-.48-.78-.17-1.47-.26-2.05-.26h-.39c-.19.03-.33.04-.41.04-.64.1-.96.43-.96.98,0,.17.05.36.15.54.8.28,1.62.41,2.48.41,1.03,0,2.03-.18,3-.54-.43.07-.87.11-1.3.11-.99,0-1.91-.16-2.78-.48.22-.16.49-.28.82-.35.33-.07.67-.11,1.03-.11.41,0,.78.01,1.12.04.34.03.76.06,1.25.09ZM147.02,54.74c-.06-.19-.01-.35.13-.48.14-.13.31-.2.5-.2.3,0,.48.16.52.48.03.15.01.28-.05.41-.07.13-.17.25-.32.35-.12.03-.21.04-.28.04-.35,0-.52-.14-.52-.44,0-.07,0-.13.02-.17ZM147.08,48.98c-.06-.19-.01-.36.14-.52.15-.16.33-.24.53-.24.25,0,.41.11.48.33.03.22.01.42-.05.6-.07.18-.19.3-.38.36-.2.06-.36.03-.46-.09-.12-.19-.2-.33-.26-.44ZM149.39,57.74c-.04-.12-.07-.22-.07-.33,0-.2.08-.37.24-.5.16-.13.33-.2.52-.2.3,0,.49.15.57.46.01.06.02.14.02.24,0,.36-.15.6-.46.72-.12.03-.23.02-.35-.03-.12-.05-.28-.17-.48-.36ZM149.65,46.04c.13-.07.27-.15.42-.23.15-.08.29-.12.42-.12.22,0,.35.14.41.41.06.39-.07.67-.37.83,0,.09-.09.13-.26.13h-.33c-.1-.16-.19-.3-.25-.44-.07-.13-.1-.26-.1-.39,0-.04.01-.11.04-.2ZM152.39,52.96c.36.19.61.45.75.79.14.34.21.77.21,1.27,0,.38-.02.77-.07,1.17-.13,1.2-.2,1.87-.2,2l-.3-.33-.13-4.02c-.22.38-.41.9-.57,1.56-.16.66-.24,1.3-.24,1.93,0,.75.12,1.41.35,1.96.16.16.35.25.57.28.22.03.44.04.65.04.23-.35.41-.75.53-1.2.12-.45.19-.9.19-1.35,0-.51-.04-1.01-.13-1.5-.09-.49-.3-1.36-.65-2.61.45.81.81,1.7,1.09,2.65.28.96.41,1.9.41,2.83,0,.42-.01.72-.03.9-.02.18-.07.42-.14.71-.13.33-.33.58-.61.73-.28.15-.6.23-.98.23-.23,0-.45-.02-.64-.07s-.4-.11-.62-.2c-.28-.35-.48-.71-.6-1.09-.12-.38-.18-.79-.18-1.24,0-.62.15-1.46.46-2.5.42-1.42.65-2.26.7-2.5l.2-.46ZM151.83,43.36c.49-.32,1.01-.48,1.54-.48.36,0,.69.08.97.25.28.17.49.44.62.82.13.51.2,1,.2,1.48,0,.86-.2,1.81-.59,2.85-.54,1.22-.92,2.12-1.15,2.7l-.2-.46-.13.13-.3-.37c-.1.07-.15.18-.15.33.01.16.02.28.02.37-.41-1.12-.69-1.97-.85-2.55-.29-1.04-.44-1.96-.44-2.74,0-.48.03-.88.09-1.21.06-.33.18-.7.37-1.12ZM154.13,46.93c.06-.17.09-.4.09-.67,0-.49-.1-.95-.29-1.37-.2-.42-.44-.63-.73-.63-.15,0-.29.05-.45.16-.15.11-.32.29-.49.53-.04.51-.07.85-.08,1.03,0,.18-.01.47-.01.86,0,.67.03,1.25.1,1.75s.19.99.38,1.47c0-.9.03-1.69.1-2.36.07-.67.22-1.27.47-1.77.15.77.22,1.22.24,1.35.07.48.11.91.11,1.31,0,.28,0,.49-.02.65-.02.16-.06.4-.13.72l.72-3.02ZM154,51.67c.39-.1,1.02-.32,1.89-.65,1.54-.58,2.7-.87,3.48-.87.54,0,1.02.09,1.44.28.42.19.81.51,1.17.98.01.16.02.29.02.39,0,.64-.11,1.11-.33,1.4-.22.3-.5.47-.85.51-.52.13-1.03.2-1.52.2-.93,0-2.04-.24-3.35-.72-.65-.25-1.31-.49-1.96-.74v-.22h.28c.09,0,.16-.04.22-.11-.01-.04-.02-.13-.02-.26,0-.1-.04-.17-.11-.2h-.37ZM161.42,43.95c-.46.16-1.04.54-1.72,1.15-.74.67-1.3,1.09-1.68,1.26-.78.62-1.57,1.24-2.35,1.85-.87.83-1.3,1.66-1.3,2.5.99-.29,1.9-.85,2.74-1.68.45-.45,1.13-1.29,2.06-2.51.92-1.23,1.67-2.08,2.25-2.58ZM154.37,53.28c1.12.23,2.07.8,2.87,1.7.35.39.96,1.31,1.85,2.74.74,1.2,1.43,2.07,2.07,2.59h-.33c-.45-.45-1.29-1.17-2.52-2.15-1.09-.87-1.87-1.57-2.35-2.11-.75-.84-1.28-1.76-1.59-2.76ZM160.57,51.87c-.26-.3-.57-.52-.94-.64-.36-.12-.78-.18-1.24-.18-.42,0-.94.06-1.56.17-.62.12-1.19.23-1.71.33,1.12,0,1.89.02,2.33.05.44.04.9.17,1.39.4-.23.15-.5.24-.82.29-.31.05-.69.08-1.12.08h-.71c-.22,0-.44,0-.64-.02-.22,0-.36,0-.43.02.61.26,1.29.43,2.03.51.75.08,1.58.12,2.51.12.26-.06.49-.19.69-.39.2-.2.26-.45.21-.74ZM155.26,57.61c0-.22.09-.41.26-.57.17-.16.35-.24.52-.24.33,0,.5.21.5.63.06.29-.05.54-.33.76-.15.03-.25.04-.33.04-.38,0-.59-.21-.63-.63ZM155.52,46.69c-.04-.12-.07-.21-.07-.28,0-.17.07-.3.2-.39.13-.09.29-.13.48-.13.2,0,.37.05.51.15.14.1.21.25.21.46-.04.23-.12.41-.22.54-.1.13-.21.2-.33.22-.04.03-.12.04-.22.04-.15,0-.28-.06-.39-.18-.12-.12-.17-.26-.17-.42ZM158.16,48.54c.25-.04.47-.02.69.08.21.09.32.26.32.49,0,.2-.06.36-.17.46-.12.1-.26.15-.44.15s-.35-.05-.52-.15c-.09-.17-.13-.36-.13-.54,0-.22.09-.38.26-.48ZM158.16,54.31c.3,0,.56.03.75.1s.26.22.21.47c.07.2.02.35-.15.44-.26.15-.41.24-.43.28-.2-.09-.4-.18-.59-.28v-.57c0-.23.07-.38.22-.44Z"/>
+      <path d="M171.17,52.04c.65.16,1.39.4,2.22.72,1.2.48,2.41.95,3.61,1.41.2.04.34.07.4.09.07.01.18.02.34.02.48,0,.91-.11,1.29-.33.38-.22.74-.53,1.06-.94.26,0,.51.07.74.22.23.15.4.32.5.51.1.2.19.41.26.64.07.23.11.46.11.67,0,.25-.05.46-.15.65-.26.55-.69.93-1.28,1.13-.25.09-.8.18-1.65.28-1.04,0-2.18-.3-3.39-.89-1.03-.57-2.06-1.13-3.09-1.7-1.23-.61-2.34-.91-3.33-.91-.39,0-.74.03-1.04.09-.86.2-1.6.46-2.22.78-.77.38-1.4.86-1.89,1.44-.1-.04-.15-.1-.15-.17,0-.06.04-.14.11-.25.07-.11.11-.18.11-.23.61-1.1,1.45-1.94,2.52-2.5s2.26-.85,3.55-.85c.16,0,.31,0,.46.01.14,0,.46.04.94.1ZM165.77,56.33c.06.1.1.26.13.49.03.23.07.39.13.47.25.34.59.51,1.04.51.14,0,.3-.02.46-.07.16-.13.3-.22.41-.28.12-.06.25-.09.39-.09.12,0,.23.04.35.11.26.22.39.5.39.85,0,.16-.01.28-.04.37-.1.3-.3.57-.59.8-.07.06-.36.23-.85.52-.86,0-1.44-.04-1.74-.11-.62-.14-1.08-.48-1.37-1.02-.15-.29-.22-.6-.22-.93,0-.19.04-.4.12-.63.08-.23.25-.44.51-.62.26-.18.55-.31.87-.4ZM167.75,54.24c.1,0,.21,0,.34-.01.12,0,.21-.01.25-.01,1.12,0,2.3.34,3.55,1.02,1.04.65,2.1,1.3,3.15,1.94,1.25.7,2.39,1.04,3.44,1.04.54,0,1.1-.09,1.7-.26.25-.28.54-.5.88-.69.34-.18.69-.27,1.06-.27h.35c.12.04.2.07.24.08.17.11.39.18.65.23s.52.06.78.06h.7c.25,0,.45.01.6.03.15.02.31.06.47.12l-.04.26c-.83,1.02-1.81,1.81-2.95,2.37-1.14.56-2.35.84-3.62.84-.72,0-1.42-.09-2.09-.28-1-.2-2.17-.76-3.5-1.68-1.12-.75-2.23-1.52-3.35-2.28-1.33-.78-2.57-1.17-3.7-1.17-.54,0-1.11.09-1.72.26-.12.06-.23.06-.34.01-.11-.05-.19-.1-.25-.14.35-.46.86-.81,1.52-1.04.39-.14,1.02-.29,1.89-.44ZM166.19,58.37c-.2-.09-.41-.28-.61-.57-.15-.22-.29-.44-.44-.67l-.26.5c-.09.55.11,1.04.59,1.46.38.2.77.3,1.17.3.19,0,.33-.01.44-.04.33-.14.52-.23.57-.26.22-.14.33-.32.33-.52-.16.04-.32.07-.48.07-.19,0-.42-.04-.69-.11-.27-.07-.48-.12-.62-.15ZM179.15,59.05c-.1.01-.22.02-.35.02h-.28c-1.06,0-2.17-.3-3.33-.91-.12-.06-1.11-.67-2.98-1.83-1.23-.77-2.31-1.25-3.22-1.44-.29-.04-.61-.07-.96-.07s-.65.02-.96.07c1.19,0,2.42.38,3.7,1.13,1.1.77,2.2,1.53,3.31,2.28,1.33.91,2.52,1.47,3.57,1.68.64.16,1.25.24,1.85.24,1.91,0,3.52-.63,4.81-1.89-.77-.26-1.65-.48-2.65-.65-.19.42-.54.75-1.07.98-.36.16-.84.29-1.44.39ZM174.34,54.07c-.7-.45-1.47-.82-2.33-1.11-.86-.29-1.68-.44-2.48-.44-.86,0-1.64.17-2.35.5.55-.13,1.07-.2,1.57-.2.97,0,2.01.26,3.11.78.94.52,1.89,1.04,2.85,1.54,1.16.61,2.18.98,3.05,1.11.29.04.59.07.91.07.49,0,.92-.07,1.28-.2s.65-.37.85-.72c.04-.16.07-.32.07-.48,0-.39-.12-.71-.37-.96l-.46.52c-.57.42-1.24.63-2.02.63-.55,0-1.19-.12-1.91-.35-.54-.17-1.12-.41-1.76-.72Z"/>
+      <path d="M195.31,52.04c.65.16,1.39.4,2.22.72,1.2.48,2.41.95,3.61,1.41.2.04.34.07.4.09.07.01.18.02.34.02.48,0,.91-.11,1.29-.33.38-.22.74-.53,1.06-.94.26,0,.51.07.74.22.23.15.4.32.5.51.1.2.19.41.26.64.07.23.11.46.11.67,0,.25-.05.46-.15.65-.26.55-.69.93-1.28,1.13-.25.09-.8.18-1.65.28-1.04,0-2.18-.3-3.39-.89-1.03-.57-2.06-1.13-3.09-1.7-1.23-.61-2.34-.91-3.33-.91-.39,0-.74.03-1.04.09-.86.2-1.6.46-2.22.78-.77.38-1.4.86-1.89,1.44-.1-.04-.15-.1-.15-.17,0-.06.04-.14.11-.25.07-.11.11-.18.11-.23.61-1.1,1.45-1.94,2.52-2.5s2.26-.85,3.55-.85c.16,0,.31,0,.46.01.14,0,.46.04.94.1ZM189.92,56.33c.06.1.1.26.13.49.03.23.07.39.13.47.25.34.59.51,1.04.51.14,0,.3-.02.46-.07.16-.13.3-.22.41-.28.12-.06.25-.09.39-.09.12,0,.23.04.35.11.26.22.39.5.39.85,0,.16-.01.28-.04.37-.1.3-.3.57-.59.8-.07.06-.36.23-.85.52-.86,0-1.44-.04-1.74-.11-.62-.14-1.08-.48-1.37-1.02-.15-.29-.22-.6-.22-.93,0-.19.04-.4.12-.63.08-.23.25-.44.51-.62.26-.18.55-.31.87-.4ZM191.9,54.24c.1,0,.21,0,.34-.01.12,0,.21-.01.25-.01,1.12,0,2.3.34,3.55,1.02,1.04.65,2.1,1.3,3.15,1.94,1.25.7,2.39,1.04,3.44,1.04.54,0,1.1-.09,1.7-.26.25-.28.54-.5.88-.69.34-.18.69-.27,1.06-.27h.35c.12.04.2.07.24.08.17.11.39.18.65.23s.52.06.78.06h.7c.25,0,.45.01.6.03.15.02.31.06.47.12l-.04.26c-.83,1.02-1.81,1.81-2.95,2.37-1.14.56-2.35.84-3.62.84-.72,0-1.42-.09-2.09-.28-1-.2-2.17-.76-3.5-1.68-1.12-.75-2.23-1.52-3.35-2.28-1.33-.78-2.57-1.17-3.7-1.17-.54,0-1.11.09-1.72.26-.12.06-.23.06-.34.01-.11-.05-.19-.1-.25-.14.35-.46.86-.81,1.52-1.04.39-.14,1.02-.29,1.89-.44ZM190.33,58.37c-.2-.09-.41-.28-.61-.57-.15-.22-.29-.44-.44-.67l-.26.5c-.09.55.11,1.04.59,1.46.38.2.77.3,1.17.3.19,0,.33-.01.44-.04.33-.14.52-.23.57-.26.22-.14.33-.32.33-.52-.16.04-.32.07-.48.07-.19,0-.42-.04-.69-.11-.27-.07-.48-.12-.62-.15ZM203.3,59.05c-.1.01-.22.02-.35.02h-.28c-1.06,0-2.17-.3-3.33-.91-.12-.06-1.11-.67-2.98-1.83-1.23-.77-2.31-1.25-3.22-1.44-.29-.04-.61-.07-.96-.07s-.65.02-.96.07c1.19,0,2.42.38,3.7,1.13,1.1.77,2.2,1.53,3.31,2.28,1.33.91,2.52,1.47,3.57,1.68.64.16,1.25.24,1.85.24,1.91,0,3.52-.63,4.81-1.89-.77-.26-1.65-.48-2.65-.65-.19.42-.54.75-1.07.98-.36.16-.84.29-1.44.39ZM198.49,54.07c-.7-.45-1.47-.82-2.33-1.11-.86-.29-1.68-.44-2.48-.44-.86,0-1.64.17-2.35.5.55-.13,1.07-.2,1.57-.2.97,0,2.01.26,3.11.78.94.52,1.89,1.04,2.85,1.54,1.16.61,2.18.98,3.05,1.11.29.04.59.07.91.07.49,0,.92-.07,1.28-.2s.65-.37.85-.72c.04-.16.07-.32.07-.48,0-.39-.12-.71-.37-.96l-.46.52c-.57.42-1.24.63-2.02.63-.55,0-1.19-.12-1.91-.35-.54-.17-1.12-.41-1.76-.72Z"/>
+    </svg>
+  </div>`;
+}
+
+function getHeaderOrgTitle(i){
+  const custom = (i && i.headerSubTitle) ? String(i.headerSubTitle).trim() : '';
+  if (custom) return custom;
+  return i && i.province ? ('មន្ទីរអប់រំ យុវជន និងកីឡា ' + i.province) : 'ក្រសួងអប់រំ យុវជន និងកីឡា';
+}
+
+function editHeaderSubTitle(){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  const cur = S.info.headerSubTitle || '';
+  const val = prompt('កែសម្រួលឈ្មោះស្ថាប័ន / ក្រសួងខាងលើ (លុបទទេរួចចុច OK ដើម្បីត្រឡប់ទៅ «ក្រសួងអប់រំ យុវជន និងកីឡា» ដើមវិញ)៖', cur || 'ក្រសួងអប់រំ យុវជន និងកីឡា');
+  if (val === null) return;
+  const clean = val.trim();
+  if (!clean || clean === 'ក្រសួងអប់រំ យុវជន និងកីឡា') {
+    delete S.info.headerSubTitle;
+  } else {
+    S.info.headerSubTitle = clean;
+  }
+  save();
+  R();
+  setStatus('បានរក្សាទុកក្បាលទំព័រ ✓');
+}
+
+let showLeftDrawer = false;
+let showFeedbackModal = false;
+
+function syncLeftDrawerDOM(){
+  const root = document.getElementById('skDrawerRoot');
+  if (!root) return;
+  if (!SESSION) {
+    root.innerHTML = '';
+    return;
+  }
+  root.innerHTML = renderLeftSlideDrawerHTML();
+  // Trigger smooth CSS slide-in transition on next animation frame
+  requestAnimationFrame(() => {
+    const bd = document.getElementById('skDrawerBackdrop');
+    const pn = document.getElementById('skDrawerPanel');
+    if (bd) bd.classList.toggle('open', !!showLeftDrawer);
+    if (pn) pn.classList.toggle('open', !!showLeftDrawer);
+  });
+}
+
+function toggleLeftDrawer(state){
+  showLeftDrawer = (state !== undefined) ? state : !showLeftDrawer;
+  const bd = document.getElementById('skDrawerBackdrop');
+  const pn = document.getElementById('skDrawerPanel');
+  if (bd && pn) {
+    bd.classList.toggle('open', !!showLeftDrawer);
+    pn.classList.toggle('open', !!showLeftDrawer);
+  } else {
+    syncLeftDrawerDOM();
+  }
+}
+
+function notifyUpdatingFeature(title){
+  toggleLeftDrawer(false);
+  setTimeout(() => {
+    alert(`✨ មុខងារ «${title}» កំពុងស្ថិតក្នុងការអាប់ដេត!\n\nខាងក្រុមការងារកំពុងរៀបចំបញ្ចូលទម្រង់ A4 ស្តង់ដារក្រសួង និងនឹងបើកឱ្យលោកគ្រូ/អ្នកគ្រូ ប្រើប្រាស់ក្នុងពេលឆាប់ៗនេះ។`);
+  }, 240);
+}
+
+async function submitUserFeedback(){
+  const txtEl = document.getElementById('skFeedbackTxt');
+  const msg = txtEl ? txtEl.value.trim() : '';
+  if (!msg) return alert('សូមសរសេរមតិយោបល់ ឬសំណើរបស់លោកគ្រូ/អ្នកគ្រូជាមុនសិន!');
+  setStatus('កំពុងផ្ញើមតិយោបល់...');
+  try {
+    await sbFetch('/user_feedback', {
+      method: 'POST',
+      body: JSON.stringify({
+        username: SESSION ? SESSION.username : 'guest',
+        school_name: (getS() && getS().info && getS().info.school) || '',
+        education_level: currentLevel,
+        message: msg,
+        created_at: new Date().toISOString()
+      })
+    }).catch(()=>{});
+  } catch(e){}
+  showFeedbackModal = false;
+  syncLeftDrawerDOM();
+  alert('🙏 សូមអរគុណ! មតិយោបល់ និងសំណើរបស់លោកគ្រូ/អ្នកគ្រូត្រូវបានផ្ញើទៅកាន់ក្រុមការងារ SK App ដោយជោគជ័យហើយ!');
+}
+
+
+// ========================================================
+// ប្រព័ន្ធ Cover Photo បែប Facebook (4 Gradient Templates + Upload & Reposition)
+// ========================================================
+const COVER_TEMPLATES = [
+  { id: 'c1', name: 'ខៀវរាជវង្ស', bg: 'linear-gradient(135deg, #082f49 0%, #0284c7 55%, #38bdf8 100%)', topTint: 'rgba(8, 47, 73, 0.42)' },
+  { id: 'c2', name: 'បៃតងអប់រំ', bg: 'linear-gradient(135deg, #064e3b 0%, #059669 55%, #34d399 100%)', topTint: 'rgba(6, 78, 59, 0.42)' },
+  { id: 'c3', name: 'មាសកក់ក្តៅ', bg: 'linear-gradient(135deg, #78350f 0%, #d97706 55%, #fbbf24 100%)', topTint: 'rgba(120, 53, 15, 0.42)' },
+  { id: 'c4', name: 'ស្វាយទំនើប', bg: 'linear-gradient(135deg, #311068 0%, #6d28d9 55%, #a78bfa 100%)', topTint: 'rgba(49, 16, 104, 0.42)' }
+];
+let showCoverModal = false;
+let tempCoverPosY = 50;
+
+function openCoverModal(){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  tempCoverPosY = (S.info && typeof S.info.coverPosY === 'number') ? S.info.coverPosY : 50;
+  showCoverModal = true;
+  R();
+}
+
+function selectCoverTemplate(tplId){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  S.info.coverTpl = tplId;
+  delete S.info.coverImg;
+  save();
+  R();
+  setStatus('បានប្តូរម៉ូដ Cover ជោគជ័យ ✓');
+}
+
+function removeCoverPhoto(){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  delete S.info.coverImg;
+  delete S.info.coverPosY;
+  S.info.coverTpl = 'none';
+  showCoverModal = false;
+  save();
+  R();
+  setStatus('បានលុប Cover ចេញហើយ ✓');
+}
+
+function uploadCoverPhoto(file){
+  if (!checkWriteAllowed()) { R(); return; }
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const maxW = 820;
+      const scale = Math.min(1, maxW / im.width);
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * scale);
+      c.height = Math.round(im.height * scale);
+      const ctx = c.getContext('2d');
+      ctx.drawImage(im, 0, 0, c.width, c.height);
+      const S = getS();
+      S.info.coverImg = c.toDataURL('image/jpeg', 0.86);
+      S.info.coverPosY = 50;
+      tempCoverPosY = 50;
+      save();
+      R();
+      setStatus('បានបញ្ចូលរូប Cover ជោគជ័យ ✓');
+    };
+    im.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+
+function updateCoverPosYLive(val){
+  tempCoverPosY = Number(val);
+  const hero = document.getElementById('skHeroCoverBox');
+  if (hero) hero.style.backgroundPosition = `center ${tempCoverPosY}%`;
+}
+
+function saveCoverPosY(val){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  S.info.coverPosY = Number(val);
+  save();
+  setStatus('បានរក្សាទុកទីតាំង Cover ✓');
+}
+
+function renderCoverModalHTML(){
+  if (!showCoverModal) return '';
+  const S = getS();
+  const i = S.info || {};
+  const hasCustomImg = !!i.coverImg;
+  const activeTpl = i.coverTpl || 'c1';
+  return `
+    <div class="modal-overlay" style="padding:12px" onclick="showCoverModal=false;R()">
+      <div class="modal-box" style="max-width:420px;padding:14px 16px;text-align:center" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid var(--bd);padding-bottom:8px">
+          <h2 style="margin:0;font-size:15.5px;color:var(--ac)">🖼️ ប្តូររូបផ្ទៃខាងក្រោយ (Cover Photo)</h2>
+          <button type="button" class="bt g" style="padding:2px 10px;min-height:30px;font-size:13px" onclick="showCoverModal=false;R()">✕</button>
+        </div>
+        <div style="text-align:left;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px">១. ជ្រើសរើសម៉ូដពណ៌ស្រាប់ (៤ ម៉ូដ)៖</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px">
+          ${COVER_TEMPLATES.map(ct => `
+            <div onclick="selectCoverTemplate('${ct.id}')" style="height:54px;border-radius:12px;background:${ct.bg};color:#fff;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:${!hasCustomImg && activeTpl===ct.id ? '3px solid #facc15' : '1.5px solid rgba(0,0,0,0.12)'};box-shadow:0 3px 8px rgba(0,0,0,0.12)">
+              ${E(ct.name)} ${!hasCustomImg && activeTpl===ct.id ? '✓' : ''}
+            </div>
+          `).join('')}
+        </div>
+        <div style="text-align:left;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px">២. ឬបង្ហោះរូបថតសាលា / ថ្នាក់រៀនផ្ទាល់ខ្លួន៖</div>
+        <label class="bt" style="display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ok);cursor:pointer;margin-bottom:10px">
+          <input type="file" accept="image/*" style="display:none" onchange="uploadCoverPhoto(this.files[0])">
+          📷 ជ្រើសរើសរូបភាពពីទូរសព្ទ / កុំព្យូទ័រ
+        </label>
+        ${hasCustomImg ? `
+          <div style="background:#f1f5f9;padding:8px 12px;border-radius:10px;margin-bottom:10px">
+            <label style="font-size:12px;font-weight:700;color:#0f172a;display:block;margin-bottom:4px">↕️ អូសសារ៉េទីតាំងរូប Cover ឡើងលើ / ចុះក្រោម</label>
+            <input type="range" min="0" max="100" value="${tempCoverPosY}" oninput="updateCoverPosYLive(this.value)" onchange="saveCoverPosY(this.value)" style="min-height:22px;padding:0">
+          </div>
+        ` : ''}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button type="button" class="bt r" style="font-size:13px" onclick="removeCoverPhoto()">🗑️ លុប Cover ចេញ</button>
+          <button type="button" class="bt g" style="font-size:13px" onclick="showCoverModal=false;R()">✓ រួចរាល់</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderLeftSlideDrawerHTML(){
+  if (!SESSION) return '';
+  const S = getS();
+  const lvlNames = { primary: 'បឋមសិក្សា', secondary: 'អនុវិទ្យាល័យ', high: 'វិទ្យាល័យ' };
+  const isPrimary = currentLevel === 'primary';
+
+  return `
+    <div id="skDrawerBackdrop" class="sk-drawer-backdrop" onclick="toggleLeftDrawer(false)"></div>
+    <aside id="skDrawerPanel" class="sk-drawer-panel">
+      <div class="sk-drawer-head">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <div style="width:44px;height:44px;border-radius:50%;background:#ffffff;border:2px solid #38bdf8;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.3);overflow:hidden">
+            <img src="${S.info.logo || S.info.teacherPhoto || getLogoSrc()}" style="width:100%;height:100%;object-fit:${(S.info.logo || S.info.teacherPhoto) ? 'cover' : 'contain'}" onerror="this.style.display='none';this.parentElement.innerHTML='👨‍🏫';">
+          </div>
+          <div style="min-width:0">
+            <div class="muol-title" style="font-size:14px;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(S.info.school || 'SK App ថ្នាក់រៀន')}</div>
+            <div style="font-size:11.5px;color:#93c5fd;font-weight:600">កម្រិត៖ ${lvlNames[currentLevel]}</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleLeftDrawer(false)" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);color:#fff;width:30px;height:30px;border-radius:10px;font-weight:bold;cursor:pointer;flex-shrink:0">✕</button>
+      </div>
+
+      <div class="sk-drawer-list">
+        <div class="sk-drawer-item active-glow" onclick="toggleLeftDrawer(false);go('home')">
+          <div class="sk-item-left">
+            <span class="sk-item-ico" style="background:rgba(255,255,255,0.22)">🏠</span>
+            <span class="sk-item-txt">ផ្ទាំងគ្រប់គ្រងរួម (Dashboard)</span>
+          </div>
+        </div>
+
+        <div class="sk-drawer-sec-lbl">🌱 ការងារដើមឆ្នាំ និងរដ្ឋបាល</div>
+
+        <div class="sk-drawer-item" onclick="toggleLeftDrawer(false);go('bmi')">
+          <div class="sk-item-left">
+            <span class="sk-item-ico" style="background:rgba(34,197,94,0.22)">⚖️</span>
+            <span class="sk-item-txt">តារាងកម្ពស់-ទម្ងន់ (BMI)</span>
+          </div>
+          <span style="font-size:17px;opacity:0.8;font-weight:800">›</span>
+        </div>
+
+        <div class="sk-drawer-item" onclick="toggleLeftDrawer(false);go('classOrg')">
+          <div class="sk-item-left">
+            <span class="sk-item-ico" style="background:rgba(34,197,94,0.25)">🏛️</span>
+            <span class="sk-item-txt">រចនាសម្ព័ន្ធថ្នាក់ & គគថ</span>
+          </div>
+          <span style="font-size:17px;opacity:0.8;font-weight:800">›</span>
+        </div>
+
+        <div class="sk-drawer-item" onclick="toggleLeftDrawer(false);go('parentAgree')">
+          <div class="sk-item-left">
+            <span class="sk-item-ico" style="background:rgba(34,197,94,0.25)">🤝</span>
+            <span class="sk-item-txt">កិច្ចព្រមព្រៀង គ្រូ-មាតាបិតា</span>
+          </div>
+          <span style="font-size:17px;opacity:0.8;font-weight:800">›</span>
+        </div>
+
+        <div class="sk-drawer-sec-lbl" style="margin-top:4px">📘 ផែនការបង្រៀនសកម្ម</div>
+
+        <div class="sk-drawer-item" onclick="toggleLeftDrawer(false);go('ilp')">
+          <div class="sk-item-left">
+            <span class="sk-item-ico" style="background:rgba(34,197,94,0.22)">📋</span>
+            <span class="sk-item-txt">ផែនការគ្រូ (ILP · ៣ឆ្នាំ)</span>
+          </div>
+          <span style="font-size:17px;opacity:0.8;font-weight:800">›</span>
+        </div>
+      </div>
+
+      <div class="sk-drawer-promo">
+        <div style="font-size:12.5px;font-weight:800;color:#ffffff;margin-bottom:3px">💬 សំណើ & មតិយោបល់គ្រូបង្រៀន</div>
+        <div style="font-size:11px;color:#bae6fd;line-height:1.4;margin-bottom:8px">ត្រូវការបន្ថែមតារាងអ្វីថ្មី អាចសរសេរប្រាប់ក្រុមការងារផ្ទាល់បាន!</div>
+        <button type="button" style="width:100%;border:0;border-radius:10px;padding:8px 10px;background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(14,165,233,0.4)" onclick="showLeftDrawer=false;showFeedbackModal=true;syncLeftDrawerDOM()">
+          ✍️ សរសេរមតិយោបល់ / ស្នើសុំ
+        </button>
+      </div>
+
+      <div class="sk-drawer-foot">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0">
+            <div style="width:30px;height:30px;border-radius:50%;background:#1e3a8a;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              ${E((SESSION.fullname || 'K').charAt(0).toUpperCase())}
+            </div>
+            <div style="min-width:0">
+              <div style="font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(SESSION.fullname || SESSION.username)}</div>
+              <a href="https://t.me/SK_TeacherApp" target="_blank" style="font-size:10.5px;color:#38bdf8;text-decoration:none;font-weight:600">📢 Telegram Channel ➔</a>
+            </div>
+          </div>
+          <button type="button" onclick="logout()" style="background:rgba(239,68,68,0.2);border:1px solid rgba(248,113,113,0.4);color:#fca5a5;border-radius:8px;padding:4px 8px;font:inherit;font-size:11px;font-weight:700;cursor:pointer">ចេញ</button>
+        </div>
+      </div>
+    </aside>
+
+    ${showFeedbackModal ? `
+      <div class="modal-overlay" onclick="showFeedbackModal=false;syncLeftDrawerDOM()">
+        <div class="modal-box" style="max-width:400px" onclick="event.stopPropagation()">
+          <h2 style="margin:0 0 8px;font-size:16px;color:var(--ac)">💬 ផ្តល់មតិយោបល់ / ស្នើសុំមុខងារបន្ថែម</h2>
+          <p class="mu small" style="margin:0 0 10px">តើលោកគ្រូ/អ្នកគ្រូ ត្រូវការបន្ថែមតារាងអ្វី ឬជួបបញ្ហាត្រង់ណា? សូមសរសេរប្រាប់ខាងក្រោម៖</p>
+          <textarea id="skFeedbackTxt" lang="km" placeholder="ឧទាហរណ៍៖ សូមជួយបន្ថែមតារាងស្រង់អវត្តមានតាមម៉ោង ឬទម្រង់ប័ណ្ណសរសើរ..." style="min-height:100px;margin-bottom:10px"></textarea>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="bt" style="flex:1;background:var(--ok)" onclick="submitUserFeedback()">📨 ផ្ញើសារឥឡូវ</button>
+            <button type="button" class="bt g" onclick="showFeedbackModal=false;syncLeftDrawerDOM()">បិទ</button>
+          </div>
+        </div>
+      </div>
+    ` : ''}
+  `;
+}
+
 function renderOfficialHeaderHTML(i){
   const logoSrc = getLogoSrc();
   return `
     <div class="official-header">
       <div class="side-box">
         <img class="hdr-moeys-img" src="${logoSrc}" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
-        <div style="font-size:12.5px;font-weight:bold;line-height:1.4">${E(i.province ? ('មន្ទីរអប់រំ យុវជន និងកីឡា ' + i.province) : 'ក្រសួងអប់រំ យុវជន និងកីឡា')}</div>
+        <div style="font-size:12.5px;font-weight:bold;line-height:1.4">${E(getHeaderOrgTitle(i))}</div>
         <div style="font-weight:bold;font-size:13.5px;line-height:1.4;margin-top:1px">${E(i.school || 'សាលារៀន')}</div>
       </div>
       <div class="center-box">
         <div class="muol-title" style="font-size:15.5px;line-height:1.4">ព្រះរាជាណាចក្រកម្ពុជា</div>
         <div class="muol-title" style="font-size:13.5px;line-height:1.4">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-        <div style="font-size:12px;letter-spacing:4px;margin-top:2px">- 0 , -</div>
+        ${renderTacteingLine(74)}
       </div>
     </div>
   `;
@@ -4788,6 +5249,157 @@ function initHonorDragSlots(){
   });
 }
 
+// ==========================================
+// ប្រព័ន្ធវាស់កម្ពស់-ទម្ងន់ និងសន្ទស្សន៍ BMI អូតូ (ដើមឆ្នាំ និង ចុងឆ្នាំ)
+// ==========================================
+function calcBmiMetrics(hCm, wKg){
+  const h = +hCm || 0;
+  const w = +wKg || 0;
+  if (h <= 0 || w <= 0) return { bmi: 0, bmiStr: '-', status: '-', color: '#64748b' };
+  const hm = h / 100;
+  const val = w / (hm * hm);
+  let status = 'ធម្មតា';
+  let color = '#16a34a';
+  if (val < 18.5) { status = 'ខ្វះទម្ងន់'; color = '#d97706'; }
+  else if (val >= 25 && val < 30) { status = 'លើសទម្ងន់'; color = '#ea580c'; }
+  else if (val >= 30) { status = 'ធាត់'; color = '#dc2626'; }
+  return { bmi: val, bmiStr: val.toFixed(1), status, color };
+}
+
+function setBmiVal(stuId, field, rawVal){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  if (!S.bmi) S.bmi = {};
+  if (!S.bmi[stuId]) S.bmi[stuId] = { h1:'', w1:'', h2:'', w2:'', note:'' };
+  if (field === 'note') {
+    S.bmi[stuId].note = String(rawVal || '').trim();
+  } else {
+    const num = parseFloat(rawVal);
+    S.bmi[stuId][field] = (!isNaN(num) && num > 0) ? num : '';
+  }
+  save();
+  R();
+}
+
+// ==========================================
+// ប្រព័ន្ធរចនាសម្ព័ន្ធថ្នាក់រៀន & គគថ (A4 Print)
+// ==========================================
+let classOrgTab = 'diagram'; // 'diagram' | 'doc7'
+function getClassOrgState(){
+  const S = getS();
+  if (!S.org || typeof S.org !== 'object') S.org = {};
+  const def = {
+    monitorId: '',
+    vice1Id: '',
+    vice2Id: '',
+    g1Lead: '', g2Lead: '', g3Lead: '', g4Lead: '',
+    g1Members: [], g2Members: [], g3Members: [], g4Members: [],
+    note: '',
+    parentChair: '',
+    parentChairPhone: '',
+    parentVice: '',
+    parentVicePhone: '',
+    parentMember: '',
+    parentMemberPhone: '',
+    sscChairName: '',
+    plan10Rows: [
+      { act: 'បង្កើតគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន (គគថ) និងបែងចែកក្រុមសិស្ស', m: [1,0,0,0,0,0,0,0,0,0], note: 'ដើមឆ្នាំសិក្សា' },
+      { act: 'ប្រជុំផ្សព្វផ្សាយបទបញ្ជាផ្ទៃក្នុង និងចុះកិច្ចព្រមព្រៀង គ្រូ-មាតាបិតា', m: [1,1,0,0,0,0,0,0,0,0], note: 'ចូលរួម ១០០%' },
+      { act: 'តាមដានវត្តមានសិស្ស ការមករៀនទៀងទាត់ និងសួរសុខទុក្ខសិស្សអវត្តមាន', m: [1,1,1,1,1,1,1,1,1,1], note: 'ប្រចាំខែ' },
+      { act: 'រៀបចំអនាម័យ បរិស្ថានថ្នាក់រៀន និងវាស់កម្ពស់-ទម្ងន់ (BMI)', m: [1,0,1,0,1,0,1,0,1,0], note: 'ដើម-ចុងឆ្នាំ' },
+      { act: 'ជំរុញការសិក្សាក្រុមមិត្តជួយមិត្ត និងបំប៉នសិស្សរៀនយឺត (ILP)', m: [0,1,1,1,1,1,1,1,1,0], note: 'រៀងរាល់សប្តាហ៍' },
+      { act: 'ប្រជុំបូកសរុបលទ្ធផលសិក្សាប្រចាំត្រីមាស និងឆមាសជាមួយមាតាបិតា', m: [0,0,1,0,0,1,0,0,1,1], note: 'តាមត្រីមាស' }
+    ]
+  };
+  S.org = { ...def, ...S.org };
+  if (!Array.isArray(S.org.plan10Rows) || !S.org.plan10Rows.length) S.org.plan10Rows = def.plan10Rows;
+  return S.org;
+}
+
+function toggleOrgPlanMonth(rIdx, mIdx){
+  if (!checkWriteAllowed()) { R(); return; }
+  const org = getClassOrgState();
+  if (org.plan10Rows[rIdx]) {
+    org.plan10Rows[rIdx].m[mIdx] = org.plan10Rows[rIdx].m[mIdx] ? 0 : 1;
+    save();
+    R();
+  }
+}
+
+function updateOrgPlanRow(rIdx, field, val){
+  if (!checkWriteAllowed()) { R(); return; }
+  const org = getClassOrgState();
+  if (org.plan10Rows[rIdx]) {
+    org.plan10Rows[rIdx][field] = val;
+    save();
+  }
+}
+
+function setClassOrgField(key, val){
+  if (!checkWriteAllowed()) { R(); return; }
+  const org = getClassOrgState();
+  org[key] = val;
+  save();
+  R();
+}
+
+function autoDistributeClassGroups(){
+  if (!checkWriteAllowed()) { R(); return; }
+  const S = getS();
+  if (!S.st.length) return alert('មិនទាន់មានឈ្មោះសិស្សក្នុងបញ្ជី! សូមបញ្ចូលឈ្មោះសិស្សជាមុនសិន។');
+  const org = getClassOrgState();
+  const ids = S.st.map(s => String(s.id));
+  if (!org.monitorId && ids[0]) org.monitorId = ids[0];
+  if (!org.vice1Id && ids[1]) org.vice1Id = ids[1];
+  if (!org.vice2Id && ids[2]) org.vice2Id = ids[2];
+
+  const leaders = [org.monitorId, org.vice1Id, org.vice2Id].filter(Boolean);
+  const pool = ids.filter(id => !leaders.includes(id));
+  const buckets = [[], [], [], []];
+  pool.forEach((id, idx) => {
+    buckets[idx % 4].push(id);
+  });
+
+  org.g1Lead = buckets[0][0] || '';
+  org.g2Lead = buckets[1][0] || '';
+  org.g3Lead = buckets[2][0] || '';
+  org.g4Lead = buckets[3][0] || '';
+
+  org.g1Members = buckets[0].slice(1);
+  org.g2Members = buckets[1].slice(1);
+  org.g3Members = buckets[2].slice(1);
+  org.g4Members = buckets[3].slice(1);
+
+  save();
+  R();
+  setStatus('បានបែងចែក គគថ និងក្រុមសិស្សទាំង ៤ ដោយស្វ័យប្រវត្តិ ✓');
+}
+
+// ==========================================
+// ប្រព័ន្ធកិច្ចព្រមព្រៀង គ្រូ-មាតាបិតាសិស្ស (A4 Print)
+// ==========================================
+let parentAgreeSelectedStuId = null;
+let parentAgreeBatchMode = false;
+
+function getParentAgreeState(){
+  const S = getS();
+  if (!S.parentAgree || typeof S.parentAgree !== 'object') S.parentAgree = {};
+  const def = {
+    meetingDate: '',
+    extraCommitment: 'សហការតាមដានវត្តមាន ការធ្វើកិច្ចការផ្ទះ និងជំរុញកូនចៅឱ្យខិតខំរៀនសូត្រជាប្រចាំ។'
+  };
+  S.parentAgree = { ...def, ...S.parentAgree };
+  return S.parentAgree;
+}
+
+function setParentAgreeField(key, val){
+  if (!checkWriteAllowed()) { R(); return; }
+  const pa = getParentAgreeState();
+  pa[key] = val;
+  save();
+  R();
+}
+
 const P = {
 login(){
   const showInstallBtn = !isAppStandalone() && !!deferredInstallPrompt;
@@ -4976,12 +5588,13 @@ home(){
   return `<div class="home" style="background:${E(th.homeCardBg || '#ffffff')}">
   <div class="moeys-header">
     <div class="moeys-brand">
+      <button type="button" class="bt g" style="padding:4px 9px;min-height:36px;font-size:16px;flex-shrink:0" onclick="toggleLeftDrawer(true)" title="បើកម៉ឺនុយការងារដើមឆ្នាំ">☰</button>
       <div class="moeys-logo-wrap" onclick="openCircleCropModal('moeysLogo')" title="ចុចដើម្បីដាក់ ពង្រីក រំកិល ឬត្រឡប់ទៅ Logo ដើម">
         <img class="moeys-logo" src="${logoSrc}" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
       </div>
       <div class="moeys-text">
         <span class="t1">ព្រះរាជាណាចក្រកម្ពុជា</span>
-        <span class="t2">ក្រសួងអប់រំ យុវជន និងកីឡា</span>
+        <span class="t2" onclick="editHeaderSubTitle()" style="cursor:pointer" title="ចុចដើម្បីកែអក្សរ ឬលុបទទេដើម្បីត្រឡប់ទៅដើមវិញ">${E((i.headerSubTitle || '').trim() || 'ក្រសួងអប់រំ យុវជន និងកីឡា')} ✏️</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
@@ -4990,9 +5603,34 @@ home(){
     </div>
   </div>
 
-  ${renderLicenseBannerHTML()}
-
-  ${logo(84)}
+  ${(() => {
+    const isNoCover = !i.coverImg && i.coverTpl === 'none';
+    const coverTplObj = COVER_TEMPLATES.find(c => c.id === (i.coverTpl || 'c1')) || COVER_TEMPLATES[0];
+    const hasCoverImg = !!i.coverImg;
+    const posY = typeof i.coverPosY === 'number' ? i.coverPosY : 50;
+    const cardBgHex = th.homeCardBg || '#ffffff';
+    const bgStyle = isNoCover
+      ? `background:transparent;`
+      : (hasCoverImg
+        ? `background-image:url('${i.coverImg}');background-position:center ${posY}%;`
+        : `background:${coverTplObj.bg};`);
+    const fadeGradient = isNoCover
+      ? `none`
+      : (hasCoverImg
+        ? `linear-gradient(180deg, rgba(8,47,73,0.46) 0%, rgba(8,47,73,0.14) 58%, ${cardBgHex} 100%)`
+        : `linear-gradient(180deg, ${coverTplObj.topTint} 0%, rgba(255,255,255,0.08) 58%, ${cardBgHex} 100%)`);
+    return `
+      <div id="skHeroCoverBox" class="sk-hero-cover-wrap" style="${bgStyle}">
+        ${!isNoCover ? `<div class="sk-hero-cover-fade" style="background:${fadeGradient}"></div>` : ''}
+        ${renderLicenseBannerHTML()}
+        <button type="button" class="sk-cover-cam-btn" onclick="openCoverModal()" title="ប្តូរ ឬលុប Cover">📷 ${isNoCover ? 'ដាក់ Cover' : 'ប្តូរ Cover'}</button>
+        <div class="sk-profile-avatar-wrap">
+          ${logo(86)}
+          ${!i.logo ? `<span class="sk-avatar-cam-badge">📷</span>` : ''}
+        </div>
+      </div>
+    `;
+  })()}
   <h1>ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យថ្នាក់រៀន</h1>
   <p>${E(SESSION.fullname || 'គ្រូបន្ទុកថ្នាក់')} · ${E(i.school || 'សាលារៀន')} · ${E(i.cls || levelNames[currentLevel])}</p>
 
@@ -5025,9 +5663,24 @@ home(){
     </div>
   ` : ''}
 
-  <div class="mu small" style="margin-bottom:10px">💡 អ្នកអាចចុចអូស (Drag & Drop) ប៊ូតុងដើម្បីរៀបចំទីតាំងតាមចិត្តបាន</div>
+  <div style="margin: 6px auto 10px; display: flex; flex-direction: column; align-items: center; gap: 5px;">
+    <button type="button" onclick="toggleLeftDrawer(true)"
+      style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+             background: linear-gradient(135deg, #082f49 0%, #0369a1 100%);
+             color: #ffffff; border: 1.5px solid rgba(56, 189, 248, 0.55);
+             border-bottom: 3px solid #062134; border-radius: 999px;
+             padding: 5px 14px; font: inherit; font-size: 12px; font-weight: 800;
+             cursor: pointer; box-shadow: 0 4px 10px rgba(8, 47, 73, 0.24); transition: transform 0.12s ease;"
+      onmousedown="this.style.transform='translateY(2px)'"
+      onmouseup="this.style.transform='translateY(0)'">
+      <span>☰ ម៉ឺនុយមុខងារបន្ថែម</span>
+      <span style="background: rgba(255,255,255,0.2); padding: 0px 7px; border-radius: 999px; font-size: 10.5px;">ថ្មី ✨</span>
+    </button>
+    <div class="mu small" style="font-size: 11px;">💡 អ្នកអាចចុចអូស (Drag & Drop) ប៊ូតុងដើម្បីរៀបចំទីតាំងតាមចិត្តបាន</div>
+  </div>
   ${layoutMode === 'classic' ? `<div class="hg" id="btnGrid">${btnsHtml}</div>` : btnsHtml}
   ${renderCircleCropModalHTML()}
+  ${renderCoverModalHTML()}
   </div>`;
 },
 
@@ -5977,7 +6630,8 @@ ilp(){
       <div style="text-align:center;flex:1;padding-top:0">
         <div class="muol-title" style="font-size:15.5px">ព្រះរាជាណាចក្រកម្ពុជា</div>
         <div class="muol-title" style="font-size:14px">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-        <div style="font-weight:bold;font-size:14.5px;margin-top:34px">ការពិនិត្យឡើងវិញកម្រិតនិទ្ទេសសិស្សម្នាក់ៗ</div>
+        ${renderTacteingLine(76)}
+        <div style="font-weight:bold;font-size:14.5px;margin-top:22px">ការពិនិត្យឡើងវិញកម្រិតនិទ្ទេសសិស្សម្នាក់ៗ</div>
         <div class="muol-title" style="font-size:16.5px;margin-top:4px">ផែនការសិក្សារបស់សិស្ស</div>
         <div style="font-weight:bold;font-size:14px;margin-top:3px">ឆ្នាំសិក្សា ${toKhNum(currentYear)}</div>
       </div>
@@ -6723,11 +7377,11 @@ ilp(){
             <!-- ទំព័រទី ១៖ ក្របសៀវភៅផែនការគ្រូបង្រៀន -->
             <div class="plan-cover-frame" style="min-height:1010px;border:4px double #15803d;outline:1.5px solid #16a34a;outline-offset:-8px;padding:36px 40px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;position:relative;box-sizing:border-box;background:#fff">
               <div style="padding-top:6px">
-                <div class="muol-title" style="font-size:21px;color:#0f172a;line-height:1.6">ព្រះរាជាណាចក្រកម្ពុជា</div>
-                <div class="muol-title" style="font-size:18.5px;color:#0f172a;line-height:1.6">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                <div style="font-size:15px;letter-spacing:5px;color:#15803d;margin-top:4px">*** ❖ ***</div>
-                <img src="${getLogoSrc()}" style="height:122px;width:auto;margin:18px auto 10px;display:block" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
-                <div class="muol-title" style="font-size:19.5px;color:#1e3a8a;line-height:1.6">ក្រសួងអប់រំ យុវជន និងកីឡា</div>
+                <div class="muol-title" style="font-size:21px;color:#0f172a;line-height:1.5">ព្រះរាជាណាចក្រកម្ពុជា</div>
+                <div class="muol-title" style="font-size:18.5px;color:#0f172a;line-height:1.5">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                ${renderTacteingLine(92, '#15803d')}
+                <img src="${getLogoSrc()}" style="height:122px;width:auto;margin:14px auto 10px;display:block" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
+                <div class="muol-title" style="font-size:19.5px;color:#1e3a8a;line-height:1.6">${E((i.headerSubTitle || '').trim() || 'ក្រសួងអប់រំ យុវជន និងកីឡា')}</div>
                 <div style="font-size:18px;font-weight:bold;margin-top:6px;color:#1e293b">${E(i.province ? ('មន្ទីរអប់រំ យុវជន និងកីឡា ' + i.province) : '')}</div>
                 <div class="muol-title" style="font-size:20px;color:#0f172a;margin-top:6px">${E(i.school || 'សាលារៀន')}</div>
               </div>
@@ -7625,10 +8279,11 @@ tracking(){
             <div class="track-half-page">
               <div class="track-cover-box" style="border-color:#1e3a8a;outline-color:#2563eb;padding:24px 24px">
                 <div>
-                  <div class="muol-title" style="font-size:16px;color:#0f172a;line-height:1.6">ព្រះរាជាណាចក្រកម្ពុជា</div>
-                  <div class="muol-title" style="font-size:14.5px;color:#0f172a;line-height:1.6">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                  <img src="${logoSrc}" style="height:76px;width:auto;margin:14px auto 6px;display:block" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
-                  <div class="muol-title" style="font-size:15px;color:#1e3a8a">ក្រសួងអប់រំ យុវជន និងកីឡា</div>
+                  <div class="muol-title" style="font-size:16px;color:#0f172a;line-height:1.5">ព្រះរាជាណាចក្រកម្ពុជា</div>
+                  <div class="muol-title" style="font-size:14.5px;color:#0f172a;line-height:1.5">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                  ${renderTacteingLine(74)}
+                  <img src="${logoSrc}" style="height:74px;width:auto;margin:10px auto 6px;display:block" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
+                  <div class="muol-title" style="font-size:15px;color:#1e3a8a">${E((i.headerSubTitle || '').trim() || 'ក្រសួងអប់រំ យុវជន និងកីឡា')}</div>
                   <div class="muol-title" style="font-size:16px;color:#0f172a;margin-top:6px">${E(i.school || 'សាលាបឋមសិក្សា')}</div>
                   <div style="font-size:13.5px;font-weight:bold;margin-top:6px">ទូរសព្ទសាលា៖ <b>${E(i.teacherPhone || '....................................')}</b></div>
                 </div>
@@ -7680,8 +8335,8 @@ tracking(){
                 <div style="text-align:center">
                   <div class="muol-title" style="font-size:14px">ព្រះរាជាណាចក្រកម្ពុជា</div>
                   <div class="muol-title" style="font-size:12.5px">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                  <div style="font-size:11px;letter-spacing:3px">******</div>
-                  <div class="muol-title" style="font-size:13px;color:#1e3a8a">ក្រសួងអប់រំ យុវជន និងកីឡា</div>
+                  ${renderTacteingLine(68)}
+                  <div class="muol-title" style="font-size:13px;color:#1e3a8a">${E((i.headerSubTitle || '').trim() || 'ក្រសួងអប់រំ យុវជន និងកីឡា')}</div>
                   <div class="muol-title" style="font-size:15px;color:#1e3a8a;margin-top:2px">សៀវភៅតាមដានការសិក្សា</div>
                   <div style="font-weight:bold;font-size:12.5px">សាលាបឋមសិក្សាចំណេះទូទៅ</div>
                 </div>
@@ -7742,10 +8397,11 @@ tracking(){
             <div class="track-half-page">
               <div class="track-cover-box" style="border-color:#1e3a8a;outline-color:#2563eb;padding:20px 22px">
                 <div>
-                  <div class="muol-title" style="font-size:17px;color:#0f172a;line-height:1.55">ព្រះរាជាណាចក្រកម្ពុជា</div>
-                  <div class="muol-title" style="font-size:15.5px;color:#0f172a;line-height:1.55">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                  <img src="${logoSrc}" style="height:74px;width:auto;margin:8px auto 4px;display:block" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
-                  <div class="muol-title" style="font-size:16px;color:#1e3a8a;margin-top:2px">ក្រសួងអប់រំ យុវជន និងកីឡា</div>
+                  <div class="muol-title" style="font-size:17px;color:#0f172a;line-height:1.45">ព្រះរាជាណាចក្រកម្ពុជា</div>
+                  <div class="muol-title" style="font-size:15.5px;color:#0f172a;line-height:1.45">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                  ${renderTacteingLine(76, '#15803d')}
+                  <img src="${logoSrc}" style="height:72px;width:auto;margin:6px auto 4px;display:block" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
+                  <div class="muol-title" style="font-size:16px;color:#1e3a8a;margin-top:2px">${E((i.headerSubTitle || '').trim() || 'ក្រសួងអប់រំ យុវជន និងកីឡា')}</div>
                   <div class="muol-title" style="font-size:17px;color:#0f172a;margin-top:4px">${E(i.school || (currentLevel === 'high' ? 'វិទ្យាល័យ' : 'អនុវិទ្យាល័យ'))}</div>
                   <div style="font-weight:bold;font-size:15px;margin-top:4px">ខេត្ត~ក្រុង <b>${E(i.province || '........................................')}</b></div>
                   <div style="font-size:14px;font-weight:bold;margin-top:4px">ទូរស័ព្ទសាលា <b>${E(i.teacherPhone || '........................................')}</b></div>
@@ -7807,7 +8463,7 @@ tracking(){
                   <div style="text-align:center;flex:1">
                     <div class="muol-title" style="font-size:14.5px">ព្រះរាជាណាចក្រកម្ពុជា</div>
                     <div class="muol-title" style="font-size:13px">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
-                    <div style="font-size:11px;letter-spacing:3px">*** ❖ ***</div>
+                    ${renderTacteingLine(68)}
                     <div class="muol-title" style="font-size:16px;color:#1e3a8a;margin-top:6px">សៀវភៅតាមដានការសិក្សា</div>
                   </div>
                 </div>
@@ -7880,6 +8536,588 @@ tracking(){
     <small class="hint-note">💡 <b>ស្តង់ដារក្រសួងអប់រំ ១០០%៖</b> បែងចែកទម្រង់ក្របមុខ ប្រវត្តិរូប បទបញ្ជាផ្ទៃក្នុង និងតារាងពិន្ទុពេញទំព័រ A5 តាមកម្រិត <b>(បឋមសិក្សា៖ ១៦ មុខវិជ្ជាគូស ✓ | អនុវិទ្យាល័យ និងវិទ្យាល័យ៖ ១៥ មុខវិជ្ជា + កិច្ចសន្យាអាណាព្យាបាល)</b>។</small>
 
     <div id="trackingBookPrintArea">${fullBookletHtml}</div>
+  </div>`;
+},
+
+bmi(){
+  const S = getS();
+  const i = S.info;
+  const curDateStr = getKhmerCurrentDate();
+  const dirDateStr = getDirectorSolarDate();
+  if (!S.bmi) S.bmi = {};
+
+  let measuredCount = 0;
+  let normalCount = 0, underCount = 0, overCount = 0;
+
+  const rowsUI = S.st.map((s, idx) => {
+    const rec = S.bmi[s.id] || { h1:'', w1:'', h2:'', w2:'', note:'' };
+    const m1 = calcBmiMetrics(rec.h1, rec.w1);
+    const m2 = calcBmiMetrics(rec.h2, rec.w2);
+    const activeM = m2.bmi > 0 ? m2 : m1;
+    if (activeM.bmi > 0) {
+      measuredCount++;
+      if (activeM.status === 'ធម្មតា') normalCount++;
+      else if (activeM.status === 'ខ្វះទម្ងន់') underCount++;
+      else overCount++;
+    }
+    return `
+      <tr>
+        <td style="width:42px">${idx + 1}</td>
+        <td class="sn" style="min-width:115px"><b>${E(s.name)}</b></td>
+        <td style="width:45px">${s.sex === 'ស' ? 'ស្រី' : 'ប្រុស'}</td>
+        <td><input type="number" inputmode="decimal" step="0.5" min="50" max="230" placeholder="cm" value="${rec.h1 ?? ''}" onchange="setBmiVal(${s.id}, 'h1', this.value)" style="width:64px"></td>
+        <td><input type="number" inputmode="decimal" step="0.1" min="10" max="200" placeholder="kg" value="${rec.w1 ?? ''}" onchange="setBmiVal(${s.id}, 'w1', this.value)" style="width:64px"></td>
+        <td style="font-weight:800;color:${m1.color};background:#f8fafc">${m1.bmiStr}</td>
+        <td style="font-weight:700;color:${m1.color}">${m1.status}</td>
+        <td><input type="number" inputmode="decimal" step="0.5" min="50" max="230" placeholder="cm" value="${rec.h2 ?? ''}" onchange="setBmiVal(${s.id}, 'h2', this.value)" style="width:64px"></td>
+        <td><input type="number" inputmode="decimal" step="0.1" min="10" max="200" placeholder="kg" value="${rec.w2 ?? ''}" onchange="setBmiVal(${s.id}, 'w2', this.value)" style="width:64px"></td>
+        <td style="font-weight:800;color:${m2.color};background:#f8fafc">${m2.bmiStr}</td>
+        <td style="font-weight:700;color:${m2.color}">${m2.status}</td>
+        <td><input type="text" class="t" lang="km" placeholder="សម្គាល់..." value="${E(rec.note || '')}" onchange="setBmiVal(${s.id}, 'note', this.value)" style="width:115px"></td>
+      </tr>
+    `;
+  }).join('');
+
+  const rowsPrint = S.st.map((s, idx) => {
+    const rec = S.bmi[s.id] || { h1:'', w1:'', h2:'', w2:'', note:'' };
+    const m1 = calcBmiMetrics(rec.h1, rec.w1);
+    const m2 = calcBmiMetrics(rec.h2, rec.w2);
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td style="text-align:start;padding-left:6px"><b>${E(s.name)}</b></td>
+        <td>${s.sex === 'ស' ? 'ស' : 'ប'}</td>
+        <td>${rec.h1 ? toKhNum(rec.h1) : '-'}</td>
+        <td>${rec.w1 ? toKhNum(rec.w1) : '-'}</td>
+        <td><b>${m1.bmi > 0 ? toKhNum(m1.bmiStr) : '-'}</b></td>
+        <td style="color:${m1.color};font-weight:700">${m1.status}</td>
+        <td>${rec.h2 ? toKhNum(rec.h2) : '-'}</td>
+        <td>${rec.w2 ? toKhNum(rec.w2) : '-'}</td>
+        <td><b>${m2.bmi > 0 ? toKhNum(m2.bmiStr) : '-'}</b></td>
+        <td style="color:${m2.color};font-weight:700">${m2.status}</td>
+        <td style="text-align:start;padding-left:4px">${E(rec.note || '')}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const totalStu = S.st.length;
+  const femaleStu = S.st.filter(s => s.sex === 'ស').length;
+
+  return head('តារាងវាស់កម្ពស់-ទម្ងន់ និងសន្ទស្សន៍ BMI') + `<div class="card">
+    <div class="f">
+      <button class="bt" onclick="executeStandardPrint('bmiPrintArea', 'តារាងវាស់កម្ពស់_ទម្ងន់_BMI', false)">🖨️ បោះពុម្ពតារាងផ្លូវការ (A4 Portrait)</button>
+    </div>
+    <small class="hint-note">💡 លោកគ្រូ/អ្នកគ្រូ គ្រាន់តែវាយបញ្ចូល <b>កម្ពស់ (cm)</b> និង <b>ទម្ងន់ (kg)</b> ប្រព័ន្ធនឹងគណនាសន្ទស្សន៍ <b>BMI = ទម្ងន់ ÷ (កម្ពស់ជាម៉ែត្រ)²</b> និងចាត់ថ្នាក់ស្ថានភាពសុខភាព (ខ្វះទម្ងន់ / ធម្មតា / លើសទម្ងន់ / ធាត់) ដោយស្វ័យប្រវត្តិទាំងដើមឆ្នាំ និងចុងឆ្នាំ។</small>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:12px">
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;padding:9px 10px;border-radius:12px;text-align:center">
+        <div style="font-size:11.5px;color:#1e3a8a;font-weight:700">📏 បានវាស់សរុប</div>
+        <div style="font-size:18px;font-weight:800;color:#1d4ed8">${toKhNum(measuredCount)} / ${toKhNum(totalStu)} នាក់</div>
+      </div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:9px 10px;border-radius:12px;text-align:center">
+        <div style="font-size:11.5px;color:#065f46;font-weight:700">✅ សុខភាពធម្មតា</div>
+        <div style="font-size:18px;font-weight:800;color:#16a34a">${toKhNum(normalCount)} នាក់</div>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;padding:9px 10px;border-radius:12px;text-align:center">
+        <div style="font-size:11.5px;color:#92400e;font-weight:700">⚠️ ខ្វះទម្ងន់</div>
+        <div style="font-size:18px;font-weight:800;color:#d97706">${toKhNum(underCount)} នាក់</div>
+      </div>
+      <div style="background:#fef2f2;border:1px solid #fecaca;padding:9px 10px;border-radius:12px;text-align:center">
+        <div style="font-size:11.5px;color:#991b1b;font-weight:700">🔸 លើសទម្ងន់ / ធាត់</div>
+        <div style="font-size:18px;font-weight:800;color:#dc2626">${toKhNum(overCount)} នាក់</div>
+      </div>
+    </div>
+
+    <div class="w screen-ui" style="margin-bottom:16px">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2" style="width:42px">ល.រ</th>
+            <th rowspan="2" class="sn">គោត្តនាម និងនាម</th>
+            <th rowspan="2" style="width:45px">ភេទ</th>
+            <th colspan="4" style="background:#e0f2fe;color:#0369a1">ការវាស់ដើមឆ្នាំសិក្សា</th>
+            <th colspan="4" style="background:#dcfce7;color:#15803d">ការវាស់ចុងឆ្នាំសិក្សា</th>
+            <th rowspan="2">សម្គាល់</th>
+          </tr>
+          <tr>
+            <th>កម្ពស់<br><small>(cm)</small></th>
+            <th>ទម្ងន់<br><small>(kg)</small></th>
+            <th>BMI</th>
+            <th>ស្ថានភាព</th>
+            <th>កម្ពស់<br><small>(cm)</small></th>
+            <th>ទម្ងន់<br><small>(kg)</small></th>
+            <th>BMI</th>
+            <th>ស្ថានភាព</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsUI || '<tr><td colspan="12" class="em">មិនទាន់មានឈ្មោះសិស្សក្នុងបញ្ជី! សូមបញ្ចូលសិស្សជាមុនសិន។</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="a4-portrait-stage">
+      <div class="a4-portrait-wrapper">
+        <div class="official-sheet print-page" id="bmiPrintArea">
+          ${renderOfficialHeaderHTML(i)}
+
+          <div class="official-title">
+            <h2 class="muol-title">តារាងតាមដានការវាស់កម្ពស់ ទម្ងន់ និងសន្ទស្សន៍ BMI របស់សិស្ស</h2>
+            <div style="font-weight:bold;font-size:13.5px">${E(smartClassDisplay(i.cls, ''))} · ឆ្នាំសិក្សា ${E(currentYear)}</div>
+            <div style="font-size:11px;color:#475569;margin-top:2px">( រូបមន្តស្តង់ដា៖ BMI = ទម្ងន់ [kg] ÷ កម្ពស់² [m²] | &lt;១៨.៥ ខ្វះទម្ងន់ · ១៨.៥–២៤.៩ ធម្មតា · ≥២៥ លើសទម្ងន់ )</div>
+          </div>
+
+          <table class="official-table" style="font-size:11px">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:32px">ល.រ</th>
+                <th rowspan="2" style="width:125px">គោត្តនាម-នាម</th>
+                <th rowspan="2" style="width:32px">ភេទ</th>
+                <th colspan="4" style="background:#f1f5f9">ការវាស់ដើមឆ្នាំសិក្សា</th>
+                <th colspan="4" style="background:#f1f5f9">ការវាស់ចុងឆ្នាំសិក្សា</th>
+                <th rowspan="2">សម្គាល់</th>
+              </tr>
+              <tr>
+                <th style="width:46px">កម្ពស់<br>(cm)</th>
+                <th style="width:46px">ទម្ងន់<br>(kg)</th>
+                <th style="width:44px">BMI</th>
+                <th style="width:66px">ស្ថានភាព</th>
+                <th style="width:46px">កម្ពស់<br>(cm)</th>
+                <th style="width:46px">ទម្ងន់<br>(kg)</th>
+                <th style="width:44px">BMI</th>
+                <th style="width:66px">ស្ថានភាព</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsPrint || '<tr><td colspan="12" style="padding:18px;color:#888">មិនទាន់មានទិន្នន័យសិស្ស</td></tr>'}
+            </tbody>
+          </table>
+
+          <div class="official-stats">
+            <div style="font-weight:bold">- សិស្សសរុបក្នុងបញ្ជី៖ ${toKhNum(totalStu)} នាក់ (ស្រី ${toKhNum(femaleStu)} នាក់) | បានវាស់៖ ${toKhNum(measuredCount)} នាក់ | ធម្មតា៖ ${toKhNum(normalCount)} នាក់ | ខ្វះទម្ងន់៖ ${toKhNum(underCount)} នាក់ | លើសទម្ងន់/ធាត់៖ ${toKhNum(overCount)} នាក់</div>
+          </div>
+
+          <div class="official-footer">
+            <div class="director-sign-box">
+              <div>បានឃើញ និងឯកភាព</div>
+              <div style="margin:2px 0">${dirDateStr}</div>
+              <div style="font-weight:bold">នាយកសាលា</div>
+            </div>
+            <div class="teacher-sign-box">
+              <div>${curDateStr}</div>
+              <div style="font-weight:bold;margin-top:2px">គ្រូបន្ទុកថ្នាក់</div>
+              <div style="margin-top:55px;font-weight:bold">${E(i.teacher || '')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+},
+
+classOrg(){
+  const S = getS();
+  const i = S.info;
+  const org = getClassOrgState();
+  const curDateStr = getKhmerCurrentDate();
+  const dirDateStr = getDirectorSolarDate();
+
+  const stuById = id => S.st.find(s => String(s.id) === String(id));
+  const stuName = (id, fallback = '....................................') => {
+    const st = stuById(id);
+    return st ? st.name : fallback;
+  };
+  const renderStuSelect = (field, curVal, placeholder = '-- ជ្រើសរើសសិស្ស --') => `
+    <select onchange="setClassOrgField('${field}', this.value)">
+      <option value="">${placeholder}</option>
+      ${S.st.map((st, idx) => `<option value="${st.id}" ${String(curVal)===String(st.id)?'selected':''}>${idx + 1}. ${E(st.name)} (${st.sex==='ស'?'ស្រី':'ប្រុស'})</option>`).join('')}
+    </select>
+  `;
+
+  const groupCols = [
+    { title: 'ក្រុមទី ១', leadId: org.g1Lead, memIds: org.g1Members || [] },
+    { title: 'ក្រុមទី ២', leadId: org.g2Lead, memIds: org.g2Members || [] },
+    { title: 'ក្រុមទី ៣', leadId: org.g3Lead, memIds: org.g3Members || [] },
+    { title: 'ក្រុមទី ៤', leadId: org.g4Lead, memIds: org.g4Members || [] }
+  ];
+  const maxRows = Math.max(6, ...groupCols.map(g => g.memIds.length));
+
+  const groupTableRows = Array.from({ length: maxRows }, (_, rIdx) => `
+    <tr>
+      <td style="width:32px">${toKhNum(rIdx + 1)}</td>
+      ${groupCols.map(g => {
+        const mid = g.memIds[rIdx];
+        const st = mid ? stuById(mid) : null;
+        return `<td style="text-align:start;padding-left:6px">${st ? `${E(st.name)} <span style="color:#64748b;font-size:10.5px">(${st.sex==='ស'?'ស':'ប'})</span>` : ''}</td>`;
+      }).join('')}
+    </tr>
+  `).join('');
+
+  const planMonths10 = ['វិច្ឆិកា','ធ្នូ','មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា'];
+  const doc7SectionHTML = `
+    <div class="screen-ui" style="background:#f8fafc;border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:14px">
+      <h2 style="font-size:14.5px;margin:0 0 8px">👥 សមាសភាពតំណាងមាតាបិតាសិស្សទាំង ៣ រូប (បំពេញបន្ថែមលើគ្រូ ១ និងសិស្ស ៣)</h2>
+      <div class="f row-2">
+        <label>១. ប្រធាន គគថ (តំណាងមាតាបិតា)<input type="text" lang="km" value="${E(org.parentChair || '')}" placeholder="ឈ្មោះមាតាបិតា..." onchange="setClassOrgField('parentChair', this.value)"></label>
+        <label>លេខទូរស័ព្ទ<input type="tel" value="${E(org.parentChairPhone || '')}" placeholder="012..." onchange="setClassOrgField('parentChairPhone', this.value)"></label>
+      </div>
+      <div class="f row-2">
+        <label>២. អនុប្រធាន គគថ (តំណាងមាតាបិតា)<input type="text" lang="km" value="${E(org.parentVice || '')}" placeholder="ឈ្មោះមាតាបិតា..." onchange="setClassOrgField('parentVice', this.value)"></label>
+        <label>លេខទូរស័ព្ទ<input type="tel" value="${E(org.parentVicePhone || '')}" placeholder="012..." onchange="setClassOrgField('parentVicePhone', this.value)"></label>
+      </div>
+      <div class="f row-2">
+        <label>៣. សមាជិក គគថ (តំណាងមាតាបិតា)<input type="text" lang="km" value="${E(org.parentMember || '')}" placeholder="ឈ្មោះមាតាបិតា..." onchange="setClassOrgField('parentMember', this.value)"></label>
+        <label>លេខទូរស័ព្ទ<input type="tel" value="${E(org.parentMemberPhone || '')}" placeholder="012..." onchange="setClassOrgField('parentMemberPhone', this.value)"></label>
+      </div>
+      <div class="f" style="margin-bottom:0">
+        <label>ប្រធានគណៈកម្មការគ្រប់គ្រងសាលារៀន (គគស)<input type="text" lang="km" value="${E(org.sscChairName || '')}" placeholder="ឈ្មោះប្រធាន គគស..." onchange="setClassOrgField('sscChairName', this.value)"></label>
+      </div>
+    </div>
+
+    <div class="a4-portrait-stage">
+      <div class="a4-portrait-wrapper">
+        <div class="official-sheet print-page" id="classOrgDoc7PrintArea">
+          ${renderOfficialHeaderHTML(i)}
+
+          <div class="official-title" style="margin:4px 0 8px">
+            <h2 class="muol-title" style="font-size:16px">សេចក្តីសម្រេច និងបញ្ជីរាយនាមគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន (គគថ ទាំង ៧ រូប)</h2>
+            <div style="font-weight:bold;font-size:13.5px">${E(smartClassDisplay(i.cls, ''))} · ឆ្នាំសិក្សា ${E(currentYear)}</div>
+          </div>
+
+          <div style="font-size:12px;line-height:1.65;text-align:justify;margin-bottom:8px">
+            យោងតាមការប្រជុំបោះឆ្នោតជ្រើសរើសតំណាងមាតាបិតាសិស្ស និងក្រុមប្រឹក្សាសិស្សប្រចាំ ${E(smartClassDisplay(i.cls, '...'))} នៃសាលា <b>${E(i.school || '....................')}</b> បានឯកភាពបង្កើតគណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន (គគថ) ដែលមានសមាសភាពទាំង <b>០៧ រូប</b> ដូចខាងក្រោម៖
+          </div>
+
+          <table class="official-table" style="font-size:11.5px;margin-bottom:12px">
+            <thead>
+              <tr>
+                <th style="width:36px">ល.រ</th>
+                <th>គោត្តនាម និងនាម</th>
+                <th style="width:155px">សមាសភាព</th>
+                <th style="width:125px">តួនាទីក្នុង គគថ</th>
+                <th style="width:110px">លេខទូរស័ព្ទ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>១</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(org.parentChair || '........................................')}</b></td>
+                <td>តំណាងមាតាបិតាសិស្ស</td>
+                <td><b>ប្រធាន</b></td>
+                <td>${E(org.parentChairPhone || '')}</td>
+              </tr>
+              <tr>
+                <td>២</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(org.parentVice || '........................................')}</b></td>
+                <td>តំណាងមាតាបិតាសិស្ស</td>
+                <td><b>អនុប្រធាន</b></td>
+                <td>${E(org.parentVicePhone || '')}</td>
+              </tr>
+              <tr>
+                <td>៣</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(org.parentMember || '........................................')}</b></td>
+                <td>តំណាងមាតាបិតាសិស្ស</td>
+                <td><b>សមាជិក</b></td>
+                <td>${E(org.parentMemberPhone || '')}</td>
+              </tr>
+              <tr>
+                <td>៤</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(i.teacher || '........................................')}</b></td>
+                <td>គ្រូបន្ទុកថ្នាក់</td>
+                <td><b>លេខាធិការ</b></td>
+                <td>${E(i.teacherPhone || '')}</td>
+              </tr>
+              <tr>
+                <td>៥</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(stuName(org.monitorId))}</b></td>
+                <td>ប្រធានថ្នាក់ (សិស្ស)</td>
+                <td><b>សមាជិក</b></td>
+                <td>${E((stuById(org.monitorId)||{}).phn || '')}</td>
+              </tr>
+              <tr>
+                <td>៦</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(stuName(org.vice1Id))}</b></td>
+                <td>អនុប្រធានថ្នាក់ទី ១</td>
+                <td><b>សមាជិក</b></td>
+                <td>${E((stuById(org.vice1Id)||{}).phn || '')}</td>
+              </tr>
+              <tr>
+                <td>៧</td>
+                <td style="text-align:start;padding-left:8px"><b>${E(stuName(org.vice2Id))}</b></td>
+                <td>អនុប្រធានថ្នាក់ទី ២</td>
+                <td><b>សមាជិក</b></td>
+                <td>${E((stuById(org.vice2Id)||{}).phn || '')}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="font-weight:bold;font-size:13px;margin:8px 0 4px;color:#1e3a8a">តារាងផែនការសកម្មភាពប្រចាំឆ្នាំ ១០ ខែ របស់គណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន (គគថ)</div>
+          <table class="official-table" style="font-size:10.5px">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:28px">ល.រ</th>
+                <th rowspan="2">សកម្មភាពសំខាន់ៗប្រចាំឆ្នាំ</th>
+                <th colspan="10">រយៈពេលអនុវត្ត (១០ ខែ)</th>
+                <th rowspan="2" style="width:74px">ផ្សេងៗ</th>
+              </tr>
+              <tr>
+                ${planMonths10.map(m => `<th style="width:32px;font-size:9px;padding:3px 1px">${m}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${org.plan10Rows.map((row, rIdx) => `
+                <tr>
+                  <td>${toKhNum(rIdx + 1)}</td>
+                  <td style="text-align:start;padding-left:5px">${E(row.act)}</td>
+                  ${row.m.map((chk, mIdx) => `<td onclick="toggleOrgPlanMonth(${rIdx},${mIdx})" style="cursor:pointer;font-weight:800;color:#15803d" title="ចុចដើម្បីគូស/ដកធីក">${chk ? '✓' : ''}</td>`).join('')}
+                  <td style="font-size:9.5px">${E(row.note || '')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:11.5px;line-height:1.45">
+            <div>
+              <div style="font-weight:bold">បានឃើញ និងឯកភាព</div>
+              <div>ប្រធាន គគស</div>
+              <div style="margin-top:42px;font-weight:bold">${E(org.sscChairName || '')}</div>
+            </div>
+            <div>
+              <div style="font-weight:bold">បានឃើញ និងអនុម័ត</div>
+              <div>${dirDateStr}</div>
+              <div style="font-weight:bold">នាយកសាលា</div>
+            </div>
+            <div>
+              <div>${curDateStr}</div>
+              <div style="font-weight:bold">ប្រធាន គគថ / គ្រូបន្ទុកថ្នាក់</div>
+              <div style="margin-top:42px;font-weight:bold">${E(org.parentChair || i.teacher || '')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  return head('រចនាសម្ព័ន្ធថ្នាក់រៀន & គគថ') + `<div class="card">
+    <div class="plan-subtabs screen-ui" style="grid-template-columns:1fr 1fr">
+      <button type="button" class="plan-stab ${classOrgTab==='diagram'?'active':''}" onclick="classOrgTab='diagram';R()">១. ដ្យាក្រាមរចនាសម្ព័ន្ធ & ក្រុមទាំង ៤</button>
+      <button type="button" class="plan-stab ${classOrgTab==='doc7'?'active':''}" onclick="classOrgTab='doc7';R()">២. លិខិត គគថ ទាំង ៧ រូប & ផែនការ ១០ ខែ</button>
+    </div>
+    ${classOrgTab === 'doc7' ? `
+      <div class="f">
+        <button type="button" class="bt" onclick="executeStandardPrint('classOrgDoc7PrintArea', 'លិខិត_គគថ_៧រូប_ផែនការ១០ខែ', false)">🖨️ បោះពុម្ពលិខិត គគថ ៧ រូប (A4)</button>
+      </div>
+      <small class="hint-note">💡 សមាសភាពសិស្សទាំង ៣ រូប និងគ្រូបន្ទុកថ្នាក់ ត្រូវបានទាញបញ្ចូលដោយស្វ័យប្រវត្តិ។ លោកគ្រូអាចចុចលើប្រអប់ខែនីមួយៗក្នុងតារាងដើម្បី <b>គូសធីក (✓)</b> ផែនការ ១០ ខែបានភ្លាមៗ។</small>
+      ${doc7SectionHTML}
+    ` : `
+    <div class="f">
+      <button type="button" class="bt" style="background:var(--ok)" onclick="autoDistributeClassGroups()">⚡ បែងចែកក្រុមសិស្សទាំង ៤ អូតូ</button>
+      <button type="button" class="bt" onclick="executeStandardPrint('classOrgPrintArea', 'រចនាសម្ព័ន្ធថ្នាក់រៀន_គគថ', false)">🖨️ បោះពុម្ពតារាងបិទជញ្ជាំង (A4)</button>
+    </div>
+    <small class="hint-note">💡 ជ្រើសរើស <b>ប្រធានថ្នាក់ អនុប្រធាន និងប្រធានក្រុមទាំង ៤</b> ពីបញ្ជីសិស្សស្រាប់ ឬចុចប៊ូតុង <b>«⚡ បែងចែកក្រុមសិស្សទាំង ៤ អូតូ»</b> ដើម្បីចែកសមាជិកក្រុមស្មើៗគ្នាដោយស្វ័យប្រវត្តិ។</small>
+
+    <div class="screen-ui" style="background:#f8fafc;border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:16px">
+      <h2 style="font-size:14.5px;margin:0 0 8px">១. គណៈកម្មការគ្រប់គ្រងថ្នាក់រៀន (គគថ)</h2>
+      <div class="f row-2">
+        <label>👑 ប្រធានថ្នាក់${renderStuSelect('monitorId', org.monitorId)}</label>
+        <label>📘 អនុប្រធានទី ១ (សិក្សា & វិន័យ)${renderStuSelect('vice1Id', org.vice1Id)}</label>
+      </div>
+      <div class="f row-2">
+        <label>🌱 អនុប្រធានទី ២ (អនាម័យ & សុខភាព)${renderStuSelect('vice2Id', org.vice2Id)}</label>
+        <label>📝 កំណត់សម្គាល់បន្ថែម<input type="text" lang="km" value="${E(org.note || '')}" placeholder="ឧទាហរណ៍៖ វេនសម្អាតប្រចាំថ្ងៃ..." onchange="setClassOrgField('note', this.value)"></label>
+      </div>
+
+      <h2 style="font-size:14.5px;margin:10px 0 8px">២. ប្រធានក្រុមទាំង ៤ (សាខាថ្នាក់រៀន)</h2>
+      <div class="f row-2">
+        <label>🔹 ប្រធានក្រុមទី ១${renderStuSelect('g1Lead', org.g1Lead)}</label>
+        <label>🔹 ប្រធានក្រុមទី ២${renderStuSelect('g2Lead', org.g2Lead)}</label>
+      </div>
+      <div class="f row-2" style="margin-bottom:0">
+        <label>🔹 ប្រធានក្រុមទី ៣${renderStuSelect('g3Lead', org.g3Lead)}</label>
+        <label>🔹 ប្រធានក្រុមទី ៤${renderStuSelect('g4Lead', org.g4Lead)}</label>
+      </div>
+    </div>
+
+    <div class="a4-portrait-stage">
+      <div class="a4-portrait-wrapper">
+        <div class="official-sheet print-page" id="classOrgPrintArea">
+          ${renderOfficialHeaderHTML(i)}
+
+          <div class="official-title">
+            <h2 class="muol-title">រចនាសម្ព័ន្ធគ្រប់គ្រងថ្នាក់រៀន និងការបែងចែកសាខាក្រុម (គគថ)</h2>
+            <div style="font-weight:bold;font-size:14px">${E(smartClassDisplay(i.cls, ''))} · ឆ្នាំសិក្សា ${E(currentYear)}</div>
+          </div>
+
+          <div style="margin:12px auto 14px;display:flex;flex-direction:column;align-items:center;gap:10px">
+            <div style="border:2px solid #1e3a8a;background:#eff6ff;border-radius:10px;padding:8px 18px;text-align:center;min-width:260px">
+              <div style="font-size:11.5px;color:#1e3a8a;font-weight:700">គ្រូបន្ទុកថ្នាក់</div>
+              <div class="muol-title" style="font-size:14px;color:#0f172a">${E(i.teacher || '....................................')}</div>
+            </div>
+
+            <div style="width:2px;height:12px;background:#1e3a8a"></div>
+
+            <div style="border:2px solid #b45309;background:#fffbeb;border-radius:10px;padding:8px 18px;text-align:center;min-width:260px">
+              <div style="font-size:11.5px;color:#b45309;font-weight:700">ប្រធានថ្នាក់</div>
+              <div class="muol-title" style="font-size:14px;color:#0f172a">${E(stuName(org.monitorId))}</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:86%">
+              <div style="border:1.5px solid #0369a1;background:#f0f9ff;border-radius:10px;padding:7px 12px;text-align:center">
+                <div style="font-size:11.5px;color:#0369a1;font-weight:700">អនុប្រធានទី ១ (ទទួលបន្ទុកសិក្សា និងវិន័យ)</div>
+                <div style="font-weight:800;font-size:13.5px;margin-top:2px">${E(stuName(org.vice1Id))}</div>
+              </div>
+              <div style="border:1.5px solid #15803d;background:#f0fdf4;border-radius:10px;padding:7px 12px;text-align:center">
+                <div style="font-size:11.5px;color:#15803d;font-weight:700">អនុប្រធានទី ២ (ទទួលបន្ទុកអនាម័យ និងសុខភាព)</div>
+                <div style="font-weight:800;font-size:13.5px;margin-top:2px">${E(stuName(org.vice2Id))}</div>
+              </div>
+            </div>
+          </div>
+
+          <table class="official-table" style="font-size:11.5px">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:32px">ល.រ</th>
+                <th style="background:#e0f2fe">ក្រុមទី ១</th>
+                <th style="background:#dcfce7">ក្រុមទី ២</th>
+                <th style="background:#fef3c7">ក្រុមទី ៣</th>
+                <th style="background:#f3e8ff">ក្រុមទី ៤</th>
+              </tr>
+              <tr>
+                <th style="font-size:11px;background:#fff">ប្រធាន៖ <span style="color:#b91c1c">${E(stuName(org.g1Lead, '..................'))}</span></th>
+                <th style="font-size:11px;background:#fff">ប្រធាន៖ <span style="color:#b91c1c">${E(stuName(org.g2Lead, '..................'))}</span></th>
+                <th style="font-size:11px;background:#fff">ប្រធាន៖ <span style="color:#b91c1c">${E(stuName(org.g3Lead, '..................'))}</span></th>
+                <th style="font-size:11px;background:#fff">ប្រធាន៖ <span style="color:#b91c1c">${E(stuName(org.g4Lead, '..................'))}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${groupTableRows}
+            </tbody>
+          </table>
+
+          ${org.note ? `<div style="font-size:11.5px;margin-top:8px"><b>សម្គាល់៖</b> ${E(org.note)}</div>` : ''}
+
+          <div class="official-footer" style="margin-top:16px">
+            <div class="director-sign-box">
+              <div>បានឃើញ និងឯកភាព</div>
+              <div style="margin:2px 0">${dirDateStr}</div>
+              <div style="font-weight:bold">នាយកសាលា</div>
+            </div>
+            <div class="teacher-sign-box">
+              <div>${curDateStr}</div>
+              <div style="font-weight:bold;margin-top:2px">គ្រូបន្ទុកថ្នាក់</div>
+              <div style="margin-top:50px;font-weight:bold">${E(i.teacher || '')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    `}
+  </div>`;
+},
+
+parentAgree(){
+  const S = getS();
+  const i = S.info;
+  const pa = getParentAgreeState();
+  const curDateStr = getKhmerCurrentDate();
+  const dirDateStr = getDirectorSolarDate();
+
+  if (!parentAgreeSelectedStuId && S.st.length) {
+    parentAgreeSelectedStuId = S.st[0].id;
+  }
+  const activeStu = S.st.find(s => String(s.id) === String(parentAgreeSelectedStuId)) || null;
+
+  const renderSingleLetter = (stu) => {
+    const stuName = stu ? stu.name : '......................................................';
+    const stuSex = stu ? (stu.sex === 'ស' ? 'ស្រី' : 'ប្រុស') : '..........';
+    const parentName = stu ? (stu.fa || stu.mo || '................................................') : '................................................';
+    const parentPhone = stu ? (stu.phn || '..............................') : '..............................';
+    const parentAddr = stu ? (stu.addr || '......................................................') : '......................................................';
+
+    return `
+      <div class="official-sheet print-page" style="margin-bottom:18px">
+        ${renderOfficialHeaderHTML(i)}
+
+        <div class="official-title" style="margin:10px 0 12px">
+          <h2 class="muol-title" style="font-size:17px">កិច្ចព្រមព្រៀងរវាង គ្រូបង្រៀន និង មាតាបិតា ឬអាណាព្យាបាលសិស្ស</h2>
+          <div style="font-weight:bold;font-size:13.5px;margin-top:3px">${E(smartClassDisplay(i.cls, ''))} · ឆ្នាំសិក្សា ${E(currentYear)}</div>
+        </div>
+
+        <div style="font-size:13px;line-height:1.85;text-align:justify">
+          <p style="margin:6px 0">
+            <b>ភាគី «ក» (គ្រូបន្ទុកថ្នាក់/គ្រូបង្រៀន)៖</b> លោក/លោកស្រី <b>${E(i.teacher || '........................................')}</b> ជាគ្រូបង្រៀននៅសាលា <b>${E(i.school || '........................................')}</b> លេខទូរស័ព្ទ <b>${E(i.teacherPhone || '..........................')}</b>។
+          </p>
+          <p style="margin:6px 0">
+            <b>ភាគី «ខ» (មាតាបិតា ឬអាណាព្យាបាលសិស្ស)៖</b> លោក/លោកស្រី <b>${E(parentName)}</b> ត្រូវជាអាណាព្យាបាលរបស់សិស្សឈ្មោះ <b>${E(stuName)}</b> ភេទ <b>${stuSex}</b> រៀននៅ <b>${E(smartClassDisplay(i.cls, '..........'))}</b> អាសយដ្ឋានបច្ចុប្បន្ន <b>${E(parentAddr)}</b> លេខទូរស័ព្ទ <b>${E(parentPhone)}</b>។
+          </p>
+
+          <div style="font-weight:bold;margin:10px 0 4px;color:#1e3a8a">ភាគីទាំងពីរបានឯកភាពចុះកិច្ចព្រមព្រៀងសហការគ្នាដើម្បីជំរុញការសិក្សារបស់សិស្សដូចខាងក្រោម៖</div>
+
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:8px">
+            <div style="font-weight:bold;margin-bottom:3px">១. ការប្តេជ្ញាចិត្តរបស់ភាគី «ក» (គ្រូបង្រៀន)៖</div>
+            <div>• ខិតខំបង្រៀនឱ្យអស់ពីសមត្ថភាព តាមកម្មវិធីសិក្សា និងជួយបំប៉នសិស្សដែលរៀនយឺតឱ្យទាន់មិត្តភក្តិ។</div>
+            <div>• តាមដានវត្តមាន ឥរិយាបថ និងផ្តល់ដំណឹងជូនមាតាបិតា/អាណាព្យាបាលភ្លាមៗ ក្នុងករណីសិស្សអវត្តមាន ឬជួបការលំបាកក្នុងការសិក្សា។</div>
+            <div>• រៀបចំកិច្ចប្រជុំពិភាក្សា និងបង្ហាញលទ្ធផលសិក្សាប្រចាំខែ/ត្រីមាស ជូនមាតាបិតាសិស្សបានជ្រាប។</div>
+          </div>
+
+          <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin-bottom:8px">
+            <div style="font-weight:bold;margin-bottom:3px">២. ការប្តេជ្ញាចិត្តរបស់ភាគី «ខ» (មាតាបិតា ឬអាណាព្យាបាលសិស្ស)៖</div>
+            <div>• ជំរុញ និងបញ្ជូនកូនចៅឱ្យមករៀនបានទៀងទាត់ ទាន់ពេលវេលា និងស្លៀកពាក់ឯកសណ្ឋានសាលាបានសមរម្យ។</div>
+            <div>• តាមដានការធ្វើកិច្ចការផ្ទះ ការរំលឹកមេរៀននៅផ្ទះ និងសហការជាមួយគ្រូបង្រៀននៅពេលមានការអញ្ជើញប្រជុំ។</div>
+            <div>• ផ្តល់ដំណឹង និងសុំច្បាប់អនុញ្ញាតពីគ្រូបន្ទុកថ្នាក់ ក្នុងករណីកូនចៅមានធុរៈ ឬមានជំងឺមិនអាចមករៀនបាន។</div>
+          </div>
+
+          ${pa.extraCommitment ? `<p style="margin:6px 0"><b>៣. ចំណុចសហការបន្ថែម៖</b> ${E(pa.extraCommitment)}</p>` : ''}
+          <p style="margin:6px 0">កិច្ចព្រមព្រៀងនេះធ្វើឡើងជា ០២ ច្បាប់ មានតម្លៃស្មើគ្នាចំពោះមុខសាលារៀន ដោយរក្សាទុកនៅគ្រូបន្ទុកថ្នាក់ ០១ ច្បាប់ និងមាតាបិតាសិស្ស ០១ ច្បាប់។</p>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:flex-start;font-size:12.5px;text-align:center">
+          <div style="min-width:240px">
+            <div style="margin-top:20px;font-weight:bold">ហត្ថលេខា ឬស្នាមមេដៃភាគី «ខ»</div>
+            <div>មាតាបិតា ឬអាណាព្យាបាលសិស្ស</div>
+            <div style="margin-top:52px;font-weight:bold">${E(parentName)}</div>
+          </div>
+          <div style="min-width:240px">
+            <div>${curDateStr}</div>
+            <div style="font-weight:bold;margin-top:2px">ហត្ថលេខាភាគី «ក»</div>
+            <div>គ្រូបន្ទុកថ្នាក់</div>
+            <div style="margin-top:52px;font-weight:bold">${E(i.teacher || '')}</div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:14px;font-size:12.5px">
+          <div>បានឃើញ និងឯកភាព</div>
+          <div style="margin:2px 0">${dirDateStr}</div>
+          <div style="font-weight:bold">នាយកសាលា</div>
+        </div>
+      </div>
+    `;
+  };
+
+  const sheetsHtml = parentAgreeBatchMode && S.st.length
+    ? S.st.map(st => renderSingleLetter(st)).join('')
+    : renderSingleLetter(activeStu);
+
+  return head('កិច្ចព្រមព្រៀង គ្រូ-មាតាបិតា') + `<div class="card">
+    <div class="f row-2">
+      <select onchange="parentAgreeBatchMode=false;parentAgreeSelectedStuId=this.value;R()">
+        ${S.st.length ? S.st.map((st, idx) => `<option value="${st.id}" ${!parentAgreeBatchMode && String(parentAgreeSelectedStuId)===String(st.id)?'selected':''}>👨‍🎓 ${idx + 1}. ${E(st.name)} (អាណាព្យាបាល៖ ${E(st.fa || st.mo || 'មិនទាន់បំពេញ')})</option>`).join('') : '<option value="">-- ទម្រង់ទទេ (មិនទាន់មានសិស្ស) --</option>'}
+      </select>
+      <button type="button" class="bt g" onclick="parentAgreeBatchMode=!parentAgreeBatchMode;R()">
+        ${parentAgreeBatchMode ? '📄 មើលតែ ១ សន្លឹក' : `📚 បង្ហាញទាំងអស់ (${toKhNum(S.st.length)} សន្លឹក)`}
+      </button>
+    </div>
+    <div class="f">
+      <input type="text" lang="km" value="${E(pa.extraCommitment || '')}" placeholder="ចំណុចសហការបន្ថែម..." onchange="setParentAgreeField('extraCommitment', this.value)">
+      <button type="button" class="bt" onclick="executeStandardPrint('parentAgreePrintArea', 'កិច្ចព្រមព្រៀង_គ្រូ_មាតាបិតា', false)">🖨️ បោះពុម្ព / PDF (A4)</button>
+    </div>
+    <small class="hint-note">💡 ប្រព័ន្ធទាញ <b>ឈ្មោះសិស្ស ឈ្មោះឪពុក/ម្តាយ លេខទូរស័ព្ទ និងអាសយដ្ឋាន</b> ពីប្រវត្តិរូបសិស្សមកបំពេញក្នុងលិខិតកិច្ចព្រមព្រៀងដោយស្វ័យប្រវត្តិ។</small>
+
+    <div class="a4-portrait-stage" style="flex-direction:column;align-items:center">
+      <div class="a4-portrait-wrapper" id="parentAgreePrintArea">
+        ${sheetsHtml}
+      </div>
+    </div>
   </div>`;
 },
 
@@ -7993,11 +9231,11 @@ honor(){
         
         <div class="honor-tpl-school-box">
           <img src="${logoSrc}" onerror="this.onerror=null;this.src='3602-ministere-leducation-jeunesse-et-sport-cambodge-moeys.png';">
-          <div style="font-size:13.5px;font-weight:bold;color:#1e3a8a">${E(i.province ? ('មន្ទីរអប់រំ យុវជន និងកីឡា ' + i.province) : 'ក្រសួងអប់រំ យុវជន និងកីឡា')}</div>
+          <div style="font-size:13.5px;font-weight:bold;color:#1e3a8a">${E(getHeaderOrgTitle(i))}</div>
           <div style="font-size:14.5px;font-weight:bold;color:#0f172a">${E(i.school || 'សាលារៀន')}</div>
         </div>
 
-        <div class="honor-tpl-subhead">
+        <div class="honor-tpl-subhead" style="${currentTpl.id === 'h7' ? 'top:24.2%;font-size:13px;' : ''}">
           ${periodSubTitle} · ${E(smartClassDisplay(i.cls, '...'))} · ឆ្នាំសិក្សា ${toKhNum(currentYear)}
         </div>
 
@@ -8240,10 +9478,11 @@ idcard(){
                   <div class="id-card-kingdom">
                     <div class="k1">ព្រះរាជាណាចក្រកម្ពុជា</div>
                     <div class="k2">ជាតិ សាសនា ព្រះមហាក្សត្រ</div>
+                    ${renderTacteingLine(62)}
                   </div>
                 </div>
                 <div class="id-card-dept">
-                  ${E(i.province ? ('មន្ទីរអប់រំ យុវជន និងកីឡា ' + i.province) : 'មន្ទីរអប់រំ យុវជន និងកីឡា')}
+                  ${E((i.headerSubTitle || '').trim() || (i.province ? ('មន្ទីរអប់រំ យុវជន និងកីឡា ' + i.province) : 'មន្ទីរអប់រំ យុវជន និងកីឡា'))}
                 </div>
               </div>
 
@@ -8709,14 +9948,15 @@ function R(){
   void app.offsetWidth;
   app.classList.add('anim-' + (th.anim || 'fade'));
 
-  if (pg === 'login' || pg === 'create') { app.innerHTML = P[pg](); return; }
-  if (!SESSION || !allYearsData) { pg = 'login'; app.innerHTML = P.login(); return; }
+  if (pg === 'login' || pg === 'create') { app.innerHTML = P[pg](); syncLeftDrawerDOM(); return; }
+  if (!SESSION || !allYearsData) { pg = 'login'; app.innerHTML = P.login(); syncLeftDrawerDOM(); return; }
   app.innerHTML = P[pg]() + renderPaywallAndKhqrModal();
+  syncLeftDrawerDOM();
   if (pg === 'sc') upd();
   if (pg === 'home') initDragAndDrop();
   if (pg === 'ilp') initPlanAssignDragDrop();
   if (pg === 'honor') initHonorDragSlots();
-  if (['cert', 'official', 'annual', 'honor', 'idcard', 'ilp', 'tracking'].includes(pg)) {
+  if (['cert', 'official', 'annual', 'honor', 'idcard', 'ilp', 'tracking', 'bmi', 'classOrg', 'parentAgree'].includes(pg)) {
     setTimeout(updateAllPreviewsScale, 50);
   }
 }
